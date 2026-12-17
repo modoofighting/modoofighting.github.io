@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>포트폴리오 과제 프롬프트북2</title>
+<meta name="claude:search" content="순수 HTML, CSS, JavaScript로 반응형 포트폴리오 웹사이트를 만드는 과제를 AI에게 물어 가며 진행한 프롬프트 모음집입니다. 실제로 쓴 프롬프트와 받은 결과(과제 요약, 폴더 구조, 9단계 작업 순서, 개발 환경 설정 가이드, 인터뷰로 정한 사이트 콘셉트와 색, 섹션별 글 초안, README 초안과 마무리 결정)를 담았고, 프롬프트와 명령어를 복사 버튼으로 가져갈 수 있습니다. 흰 바탕에 노란 강조색의 문서형 페이지로, 프롬프트 노트나 학습 일지에 가깝습니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--soft:light-dark(#4a5562,#a9b3bf);
+--line:light-dark(#dde2e8,#2a323b);--panel:light-dark(#f3f5f7,#171d23);--code:light-dark(#101418,#0a0d10);
+--yel:#ffd84a;--slate:light-dark(#5b6875,#8996a3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 Manrope,"Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{line-height:1.15;margin:0;font-weight:800;letter-spacing:-.01em}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05}
+h2{font-size:clamp(26px,3.4vw,38px)}
+h3{font-size:19px;margin-top:28px}
+p{margin:.6em 0}
+a{color:inherit}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}
+code{font:14px/1.6 ui-monospace,Menlo,Consolas,monospace;background:var(--panel);padding:1px 5px;border-radius:4px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:4px;max-width:1240px;margin:0 auto;padding:8px max(5vw,16px);white-space:nowrap}
+nav a{text-decoration:none;font-size:15px;font-weight:700;color:var(--soft);padding:10px 12px;border-radius:8px;min-height:44px;display:inline-flex;align-items:center}
+nav a:hover,nav a:focus-visible{color:var(--ink);background:var(--panel)}
+@media(max-width:900px){nav{position:static}}
+
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:stretch}
+.lede{font-size:18px;color:var(--soft);max-width:34em;margin-top:18px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;padding:0;list-style:none}
+.meta li{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:700}
+.hero>div:first-child{display:flex;flex-direction:column}
+.how{margin-top:auto;padding-top:28px}
+.how h3{font-size:17px;margin:0 0 8px}
+.how ol{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.how li{border-top:1px solid var(--line);padding-top:8px;font-size:15.5px;color:var(--soft)}
+.how li b{color:var(--ink);margin-right:6px}
+.rail{background:var(--yel);color:#101418;border-radius:14px;padding:clamp(20px,3vw,32px);display:flex;flex-direction:column}
+.rail .big{font-size:clamp(38px,5vw,56px);font-weight:800;line-height:1}
+.rail .cap{font-weight:700;margin:6px 0 18px}
+.rail ol{list-style:none;margin:0;padding:0;display:grid;gap:6px;flex:1}
+.rail li{display:grid;grid-template-columns:30px minmax(0,1fr);align-items:center;gap:10px;background:rgba(16,20,24,.07);border-radius:8px;padding:8px 12px;font-weight:700;font-size:15px}
+.rail li b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:rgba(16,20,24,.14);font-size:14px}
+.rail li.now{background:#101418;color:var(--yel)}
+.rail li.now b{background:var(--yel);color:#101418}
+.rail li.done{opacity:.6}
+.rail li.done span{text-decoration:line-through}
+.rail li small{display:block;font-weight:500;font-size:13px;opacity:.8}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+
+.alt{background:var(--panel)}
+.sec-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 20px;margin-bottom:24px}
+.sec-head p{color:var(--soft);margin:0;max-width:40em}
+.pair{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:900px){.pair{grid-template-columns:minmax(0,1fr)}}
+.prompt{background:var(--code);color:#eef1f4;border-radius:12px;padding:20px 20px 18px;position:relative}
+.prompt .lab{font-size:13px;font-weight:700;color:var(--yel);margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.prompt pre{margin:0;white-space:pre-wrap;font:15px/1.75 Manrope,"Noto Sans KR",sans-serif}
+button.copy{font:700 14px/1 Manrope,"Noto Sans KR",sans-serif;min-height:36px;min-width:64px;padding:0 14px;border-radius:8px;border:1px solid rgba(255,216,74,.6);background:transparent;color:var(--yel);cursor:pointer}
+button.copy:hover{background:rgba(255,216,74,.12)}
+button:focus-visible,a:focus-visible{outline:3px solid #2b6cff;outline-offset:2px}
+.why{margin-top:16px}
+.why h4{margin:0 0 6px;font-size:15px}
+.why ul{margin:0;padding-left:1.2em;color:var(--soft)}
+.why li{margin:4px 0}
+.result{border-top:3px solid var(--ink);padding-top:14px}
+.result>h3:first-child{margin-top:0}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--slate);margin-bottom:4px}
+ol.five{padding-left:1.4em;margin:8px 0}
+ol.five li{margin:6px 0}
+pre.tree{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;font:14px/1.6 ui-monospace,Menlo,Consolas,monospace;margin:10px 0}
+.alt pre.tree{background:var(--bg)}
+.steps{list-style:none;margin:10px 0;padding:0;display:grid;gap:8px}
+.steps li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;border-bottom:1px solid var(--line);padding:8px 0}
+.steps li b.n{font-size:22px;font-weight:800;line-height:1.2}
+.steps li span{display:block;color:var(--soft);font-size:15px}
+.me{display:inline-block;background:var(--yel);color:#101418;font-size:12.5px;font-weight:800;border-radius:4px;padding:0 6px;margin-left:4px;vertical-align:2px}
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-top:10px}
+.checks div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.alt .checks div{background:var(--bg)}
+.checks h4{margin:0 0 6px;font-size:15px}
+.checks ul{margin:0;padding-left:1.1em;font-size:15px}
+.checks li{margin:4px 0}
+.guide{display:grid;gap:16px;margin-top:6px}
+.g{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.alt .g{background:var(--bg)}
+.g h4{margin:0 0 6px;font-size:17px}
+.g ol{margin:6px 0;padding-left:1.3em;font-size:15.5px}
+.g li{margin:3px 0}
+.ok{margin:10px 0 0;font-size:15px;font-weight:700}
+.ok::before{content:"확인 ";background:var(--ink);color:var(--bg);border-radius:4px;padding:0 6px;margin-right:6px;font-size:12.5px;vertical-align:1px}
+.os{font-size:12.5px;font-weight:800;border:1px solid var(--line);border-radius:4px;padding:0 5px;margin-right:4px}
+.cmd{display:flex;align-items:center;gap:8px;background:var(--code);color:#eef1f4;border-radius:8px;padding:6px 6px 6px 14px;margin:6px 0}
+.cmd code{background:none;color:inherit;padding:0;flex:1;font-size:14px}
+.cmd button.copy{min-height:34px}
+.note{font-size:15px;color:var(--soft);border-left:3px solid var(--yel);padding:4px 0 4px 12px;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;margin-top:8px}
+th,td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--soft)}
+.sw{display:grid;gap:10px;margin:8px 0}
+.swrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.swrow b{width:100%;font-size:14px}
+.c{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:4px 12px 4px 4px;font-size:14px;font-weight:700}
+.c::before{content:"";width:26px;height:26px;border-radius:50%;background:var(--sw);border:1px solid var(--line)}
+.next{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.next .prompt pre{font-size:14.5px}
+.small{font-size:13.5px;color:var(--soft)}
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;color:var(--soft);font-size:14px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<nav aria-label="섹션 이동"><div class="scroll">
+<a href="#start">처음</a>
+<a href="#p1">프롬프트 1 · 과제 이해</a>
+<a href="#p2">프롬프트 2 · 문서 관리</a>
+<a href="#p3">프롬프트 3 · 환경 설정</a>
+<a href="#p4">프롬프트 4 · 아이디어와 콘셉트</a>
+<a href="#p5">프롬프트 5 · 섹션별 글 초안</a>
+<a href="#p6">프롬프트 6 · README와 마무리 결정</a>
+<a href="#next">다음 프롬프트</a>
+<a href="#tips">잘 묻는 요령</a>
+</div></nav>
+
+<header class="band" id="start"><div class="wrap hero">
+<div>
+<h1>포트폴리오 과제<br>프롬프트북2</h1>
+<p class="lede">코딩 왕초보 Lapis가 AI에게 물어 가며 순수 HTML·CSS·JavaScript로 반응형 포트폴리오를 만드는 기록이에요. 실제로 쓴 프롬프트와 받은 결과를 순서대로 모았어요. 프롬프트는 복사해서 그대로 써도 돼요.</p>
+<ul class="meta">
+<li>웹 기초와 프론트엔드 · 필수</li>
+<li>학습시간 80시간</li>
+<li>외부 라이브러리 없이</li>
+<li>GitHub · modoofighting</li>
+</ul>
+<div class="how">
+<h3>이 책을 읽는 법</h3>
+<ol>
+<li><b>프롬프트</b> 검은 상자의 글을 복사해 AI에게 그대로 붙여 넣어요.</li>
+<li><b>잘 통한 이유</b> 프롬프트를 내 상황에 맞게 고칠 때 참고해요.</li>
+<li><b>받은 결과</b> 그 프롬프트로 실제로 받은 답의 핵심이에요.</li>
+</ol>
+</div>
+</div>
+<aside class="rail" aria-label="작업 진행 상황">
+<div class="big">3 / 9단계</div>
+<div class="cap">콘셉트, 섹션별 글(content.md), README 초안까지 준비했어요. 다음은 CSS 기본이에요.</div>
+<ol id="rail"></ol>
+</aside>
+</div></header>
+
+<section class="band alt" id="p1"><div class="wrap">
+<div class="sec-head"><h2>프롬프트 1 · 과제를 쉽게 이해하기</h2><p>코드부터 받지 않고, 과제 전체 그림과 순서를 먼저 받았어요.</p></div>
+<div class="pair">
+<div>
+<div class="prompt"><div class="lab">그대로 쓴 프롬프트 <button class="copy" data-copy="t1" type="button">복사</button></div>
+<pre id="t1">(과제 설명 파일 첨부)
+나는 코딩 왕초보야. 붙임 과제를 할 건데, 먼저 코드는 쓰지 말고
+1) 과제를 초등학생에게 설명하듯 5줄로 요약하고
+2) 만들 폴더와 파일 구조를 제안하고
+3) 작업 순서를 10단계 이내로 나눠 줘.
+그리고 내가 꼭 직접 해야 하는 일(계정 만들기, 배포, 스크린샷 등)을 따로 표시해 줘.</pre></div>
+<div class="why"><h4>이 프롬프트가 잘 통한 이유</h4><ul>
+<li>"왕초보"라고 내 수준을 먼저 밝혔어요.</li>
+<li>"코드는 쓰지 말고"로 지금 받을 범위를 좁혔어요.</li>
+<li>번호를 붙여 받고 싶은 결과의 모양을 정해 줬어요.</li>
+<li>AI가 대신 못 하는 일을 따로 표시해 달라고 했어요.</li>
+</ul></div>
+</div>
+<div class="result">
+<span class="tag">받은 결과</span>
+<h3>초등학생에게 설명하듯 5줄 요약</h3>
+<ol class="five">
+<li>나를 소개하는 인터넷 홈페이지를 직접 만드는 숙제예요. 도와주는 도구(라이브러리) 없이 맨손으로 만들어요.</li>
+<li>HTML로 뼈대를 세우고, CSS로 옷을 입히고, JavaScript로 움직이게 해요.</li>
+<li>휴대폰과 컴퓨터 어디서 봐도 예쁘게 보여야 하고, 다크 모드 버튼은 껐다 켜도 설정을 기억해야 해요.</li>
+<li>GitHub에서 내 프로젝트 목록을 자동으로 받아와 카드로 보여 주고, 받아오는 중이거나 실패했을 때도 안내 문구를 띄워요.</li>
+<li>다 만들면 인터넷에 올려서 누구나 주소로 볼 수 있게 하고, 설명서(README)와 스크린샷을 함께 내요.</li>
+</ol>
+<h3>폴더와 파일 구조</h3>
+<pre class="tree">modoofighting.github.io/
+├── index.html        메인 페이지 (모든 섹션)
+├── README.md         설명서 (기술, 배포 URL, 스크린샷, 기준값)
+├── css/
+│   └── style.css     색상 변수, 다크 모드, 반응형
+├── js/
+│   ├── main.js       햄버거 메뉴, 스크롤, 다크 모드, 애니메이션
+│   ├── form.js       문의 폼 유효성 검사
+│   └── github.js     GitHub API로 프로젝트 불러오기
+└── images/
+    ├── profile.jpg
+    └── screenshots/  desktop.png · mobile.png · dark.png</pre>
+<p class="note">처음에는 <code>js/main.js</code> 하나로 시작했다가 나중에 3개로 나눠도 괜찮아요.</p>
+</div>
+</div>
+
+<h3>작업 순서 9단계</h3>
+<ul class="steps" id="steps"></ul>
+
+<h3>내가 꼭 직접 해야 하는 일</h3>
+<div class="checks">
+<div><h4>준비</h4><ul><li>GitHub 계정 만들기</li><li>VS Code와 Live Server 설치</li><li>Chrome 준비</li><li>Git 설치와 로그인 설정</li></ul></div>
+<div><h4>내용 채우기</h4><ul><li>자기소개 문구 쓰기</li><li>프로필 사진 넣기</li><li>소셜 링크 확인</li><li>공개 저장소 2~3개 만들어 두기 (없으면 프로젝트 칸이 비어 보여요)</li></ul></div>
+<div><h4>배포와 제출</h4><ul><li>저장소에 코드 올리기(push)</li><li>GitHub Pages 켜기</li><li>휴대폰으로 배포 주소 확인</li><li>스크린샷 3장: 데스크톱 / 모바일 / 다크 모드</li><li>README에 배포 URL과 스크린샷 넣기</li><li>저장소 URL + 배포 URL + 스크린샷 제출</li></ul></div>
+<div><h4>설명 연습</h4><ul><li>시맨틱 태그를 쓴 이유</li><li>Flexbox와 Grid의 차이</li><li>이벤트 → 상태 → 화면 변화 흐름을 내 말로</li></ul></div>
+</div>
+</div></section>
+
+<section class="band" id="p2"><div class="wrap">
+<div class="sec-head"><h2>프롬프트 2 · 결과를 문서로 쌓기</h2><p>채팅 답변은 흘러가 버리니까, 받은 내용을 마크다운 파일로 남기게 했어요.</p></div>
+<div class="pair">
+<div>
+<div class="prompt"><div class="lab">그대로 쓴 프롬프트 <button class="copy" data-copy="t2" type="button">복사</button></div>
+<pre id="t2">앞으로 너가 작성한 문서를 마크다운으로 만들어 관리할건데, 제목과 마크다운 문서로 만들어 줘.</pre></div>
+<div class="why"><h4>이 프롬프트가 잘 통한 이유</h4><ul>
+<li>"앞으로"라고 해서 한 번이 아니라 계속 쓸 규칙으로 정했어요.</li>
+<li>결과물의 형식(마크다운)과 꼭 필요한 것(제목)을 알려 줬어요.</li>
+</ul></div>
+</div>
+<div class="result">
+<span class="tag">받은 결과</span>
+<h3>번호를 붙인 문서로 순서대로 쌓기</h3>
+<pre class="tree">docs/
+├── 01-과제-요약과-작업계획.md
+├── 02-개발환경-설정과-첫-push.md
+└── 03-아이디어와-콘셉트-잡기.md
+
+프로젝트 맨 위
+├── content.md      섹션별 글 초안
+└── README.md       이미지가 들어간 설명서 초안</pre>
+<ul>
+<li>문서마다 제목, 작성일, 체크박스로 된 할 일 목록이 있어요.</li>
+<li>다음 문서도 <code>03-...</code>, <code>04-...</code>처럼 번호를 이어 붙여요.</li>
+<li>나중에 포트폴리오 저장소에 <code>docs/</code> 폴더째 함께 올려 두면 잃어버리지 않아요.</li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section class="band alt" id="p3"><div class="wrap">
+<div class="sec-head"><h2>프롬프트 3 · 클릭 단위로 개발 환경 만들기</h2><p>"잘 됐는지 확인하는 방법"을 단계마다 붙여 달라고 해서, 어디서 막혔는지 바로 알 수 있게 했어요.</p></div>
+<div class="pair">
+<div>
+<div class="prompt"><div class="lab">그대로 쓴 프롬프트 <button class="copy" data-copy="t3" type="button">복사</button></div>
+<pre id="t3">나는 코딩 왕초보야. 아래를 처음부터 클릭 단위로 순서대로 알려 줘. (운영체제: Windows 또는 Mac 중 하나를 적기)
+1) VS Code 설치와 Live Server 확장 설치
+2) Git 설치와 처음 설정 (이름, 이메일)
+3) GitHub에서 새 저장소 만들기 (내 아이디: https://github.com/modoofighting/)
+4) 내 컴퓨터에 폴더 만들기: index.html, css/style.css, js/main.js, images/ , README.md
+5) 첫 커밋과 GitHub에 올리기(push)
+각 단계마다 "잘 됐는지 확인하는 방법"도 한 줄씩 붙여 줘.</pre></div>
+<div class="why"><h4>이 프롬프트가 잘 통한 이유</h4><ul>
+<li>"클릭 단위"라고 해서 화면에서 누를 버튼 이름까지 받았어요.</li>
+<li>내 GitHub 아이디를 알려 줘서 주소를 그대로 복사해 쓸 수 있게 됐어요.</li>
+<li>확인 방법을 요청해서 단계마다 성공인지 바로 알 수 있어요.</li>
+<li>운영체제를 적지 않으면 Windows와 Mac 설명이 모두 나와 길어지니, 꼭 하나를 적으세요.</li>
+</ul></div>
+</div>
+<div class="result">
+<span class="tag">받은 결과 · 핵심만</span>
+<div class="guide">
+<div class="g"><h4>1. VS Code와 Live Server</h4><ol>
+<li>code.visualstudio.com → Download → 설치 (<span class="os">Win</span>"PATH에 추가" 체크 / <span class="os">Mac</span>앱을 응용 프로그램으로 끌기)</li>
+<li>왼쪽 확장 아이콘 → "Live Server" 검색 → 만든 사람 <b>Ritwick Dey</b> 확인 → Install</li></ol>
+<p class="ok">아래 파란 막대 오른쪽에 "Go Live"가 보여요.</p></div>
+
+<div class="g"><h4>2. Git 설치와 이름·이메일 설정</h4><ol>
+<li><span class="os">Win</span>git-scm.com에서 설치. 기본 편집기는 VS Code, 첫 브랜치 이름은 main으로 바꾸고 나머지는 Next. 설치 후 VS Code를 껐다 켜기</li>
+<li><span class="os">Mac</span>터미널에 <code>git --version</code> → 개발자 도구 설치 창에서 설치</li>
+<li>VS Code 메뉴 Terminal → New Terminal 에서 아래 3줄 입력</li></ol>
+<div class="cmd"><code id="c1">git config --global user.name "modoofighting"</code><button class="copy" data-copy="c1" type="button">복사</button></div>
+<div class="cmd"><code id="c2">git config --global user.email "내이메일@example.com"</code><button class="copy" data-copy="c2" type="button">복사</button></div>
+<div class="cmd"><code id="c3">git config --global init.defaultBranch main</code><button class="copy" data-copy="c3" type="button">복사</button></div>
+<p class="note">공개 저장소의 커밋에는 이메일이 보여요. 숨기고 싶다면 GitHub Settings → Emails → Keep my email addresses private 에서 주는 noreply 주소를 쓰세요.</p>
+<p class="ok"><code>git config --global --list</code> 에 내 이름과 이메일이 보여요.</p></div>
+
+<div class="g"><h4>3. GitHub 새 저장소</h4><ol>
+<li>github.com 오른쪽 위 + → New repository</li>
+<li>이름 <code>modoofighting.github.io</code> · Public 선택</li>
+<li>README, .gitignore, license 는 <b>체크하지 않기</b> → Create repository</li></ol>
+<p class="ok">"Quick setup" 화면에 저장소 주소가 보여요.</p></div>
+
+<div class="g"><h4>4. 폴더와 파일 만들기</h4><ol>
+<li>문서 폴더에 <code>modoofighting.github.io</code> 폴더 만들기 → VS Code에서 File → Open Folder</li>
+<li>탐색기의 새 파일 아이콘으로 <code>index.html</code>, <code>css/style.css</code>, <code>js/main.js</code>, <code>images/.gitkeep</code>, <code>README.md</code> 만들기</li>
+<li>index.html 에서 <code>!</code> 입력 후 Tab → 기본 틀이 자동으로 생겨요</li></ol>
+<p class="note">Git은 빈 폴더를 올리지 않아서 images 안에 빈 파일 .gitkeep 을 넣어요.</p>
+<p class="ok">Go Live를 누르면 브라우저에 내 페이지가 열려요.</p></div>
+
+<div class="g"><h4>5. 첫 커밋과 push</h4>
+<div class="cmd"><code id="c4">git init</code><button class="copy" data-copy="c4" type="button">복사</button></div>
+<div class="cmd"><code id="c5">git add .</code><button class="copy" data-copy="c5" type="button">복사</button></div>
+<div class="cmd"><code id="c6">git commit -m "첫 커밋: 기본 폴더 구조 만들기"</code><button class="copy" data-copy="c6" type="button">복사</button></div>
+<div class="cmd"><code id="c7">git branch -M main</code><button class="copy" data-copy="c7" type="button">복사</button></div>
+<div class="cmd"><code id="c8">git remote add origin https://github.com/modoofighting/modoofighting.github.io.git</code><button class="copy" data-copy="c8" type="button">복사</button></div>
+<div class="cmd"><code id="c9">git push -u origin main</code><button class="copy" data-copy="c9" type="button">복사</button></div>
+<p class="note">처음 push 때 로그인 창이 뜨면 브라우저에서 Authorize 를 눌러요. VS Code 안의 터미널에서 해야 로그인이 쉬워요.</p>
+<p class="ok">GitHub 저장소 페이지를 새로고침하면 내 파일들이 보여요.</p></div>
+</div>
+</div>
+</div>
+
+<h3>자주 만나는 오류</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>이런 글자가 나오면</th><th>이유</th><th>해결</th></tr></thead>
+<tbody>
+<tr><td><code>command not found: git</code> 또는 "인식되지 않습니다"</td><td>Git 설치 전이거나 VS Code가 아직 Git을 모름</td><td>VS Code를 껐다 켜고, 그래도 안 되면 Git을 다시 설치</td></tr>
+<tr><td><code>Author identity unknown</code></td><td>이름·이메일 설정을 안 함</td><td>2단계의 config 명령 후 다시 커밋</td></tr>
+<tr><td><code>src refspec main does not match any</code></td><td>커밋을 아직 안 함</td><td><code>git add .</code>와 커밋을 한 뒤 다시 push</td></tr>
+<tr><td><code>remote origin already exists</code></td><td>주소 연결을 두 번 함</td><td>무시하고 push로 넘어가기</td></tr>
+<tr><td><code>rejected ... (fetch first)</code></td><td>저장소를 만들 때 README를 체크함</td><td><code>git pull origin main --allow-unrelated-histories --no-edit</code> 후 다시 push</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="p4"><div class="wrap">
+<div class="sec-head"><h2>프롬프트 4 · 아이디어와 콘셉트 잡기</h2><p>코드를 받기 전에 "나는 누구인지"부터 정리했어요. 이미 만든 페이지와 이미지를 근거로 써서, 없는 말은 하나도 들어가지 않았어요.</p></div>
+<div class="pair">
+<div>
+<div class="prompt"><div class="lab">그대로 쓴 프롬프트 <button class="copy" data-copy="t4" type="button">복사</button></div>
+<pre id="t4">나는 코딩 왕초보이고, 나를 소개하는 포트폴리오 웹사이트를 만들 거야. 내 이름(닉네임)은 Lapis이야.
+코드는 쓰지 말고, 먼저 나를 인터뷰해 줘. 질문은 한 번에 하나씩, 모두 10개 이내로.
+- 지금 배우고 있는 것, 앞으로 하고 싶은 일
+- 관심 분야와 좋아하는 주제
+- 지금까지 해 본 일, 만든 것, 작은 경험이라도
+- 이 사이트를 누가 봤으면 좋겠는지 (교육과정 평가자, 동료, 미래의 회사 등)
+- 좋아하는 분위기와 색 (예: 차분한, 밝은, 개발자 터미널 느낌)
+
+인터뷰가 끝나면 콘셉트 3가지를 제안해 줘. 콘셉트마다:
+- 한 줄 소개 (Hero에 들어갈 문장)
+- 나를 나타내는 키워드 3~4개
+- 분위기와 색 2~3개
+- 사이트 제목 아이디어
+내가 하지 않은 말은 지어내지 마.</pre></div>
+<div class="why"><h4>이어서 한 말</h4><ul>
+<li>"전에 만든 Lapis 포트폴리오 페이지 내용으로 반영해 줘" → 질문에 하나씩 답하는 대신 이미 만든 페이지를 근거로 썼어요.</li>
+<li>"분위기와 색은 변경해도 돼" + 향수 포스터와 프로필 유화 이미지 → 이미지에서 색을 뽑았어요.</li>
+<li>"Quiet Luxury로, 평가자와 구독자가 보게" → "B와 C를 섞어 줘"로 디자인 방향을 정했어요.</li>
+<li>정체성과 Hero 문구, 보조 문구를 직접 확정하고, 향수 포스터는 빼기로 했어요.</li>
+<li>03 문서를 직접 다듬어 두 번째 화면 WHO I AM, "라피스의 탐구 노트"(메뉴 Journal), 표기 규칙을 더했어요.</li>
+</ul></div>
+<div class="why"><h4>이 프롬프트가 잘 통한 이유</h4><ul>
+<li>"한 번에 하나씩"이라고 해서 질문 폭탄을 받지 않았어요.</li>
+<li>"지어내지 마"라고 해서 모르는 내용은 "확인 필요"로 남았어요.</li>
+<li>보는 사람을 정하니 섹션 순서와 버튼까지 정해졌어요.</li>
+</ul></div>
+</div>
+<div class="result">
+<span class="tag">최종 확정안</span>
+<h3>LAPIS Lab · 지적 탐구자</h3>
+<p>디자인은 Quiet Luxury × Intellectual Research Journal이에요. 다크 모드는 깊이 있는 탐구의 밤, 라이트 모드는 정돈된 연구 노트의 낮이에요. "전시장이 아니라 작업실", "통찰로 시작하고 신뢰는 결과물로"가 원칙이에요.</p>
+<div class="checks">
+<div><h4>사이트명 · 슬로건</h4><p>LAPIS Lab<br>Explore · Connect · Create</p></div>
+<div><h4>Hero</h4><p>생각을 연결하고, 가능성을 구현하다.</p><p class="small">지식과 기술, 인간에 대한 탐구를 연결해 새로운 아이디어를 발견하고 콘텐츠와 서비스로 만들어 갑니다.</p></div>
+<div><h4>키워드</h4><p>탐구 · 연결 · 통찰 · 구현</p></div>
+<div><h4>보는 사람</h4><p>교육과정 평가자, 앞으로의 구독자</p></div>
+</div>
+<h3>페이지 구성</h3>
+<p>Home(첫 화면 + WHO I AM) → About → Skills → Projects → 라피스의 탐구 노트(Journal) → Contents → Contact → Footer</p>
+<ul>
+<li><b>WHO I AM:</b> 선언문 → 연결 지도 → 키워드 4개 → 지금 탐구하는 질문(타이핑 효과)</li>
+<li><b>표기:</b> 사이트는 LAPIS Lab, 사람 이름은 Lapis, 향수 브랜드는 LAPIS</li>
+</ul>
+<h3>색</h3>
+<div class="sw">
+<div class="swrow"><b>다크 모드 · 밤의 브랜드</b><span class="c" data-c="#13151D">미드나잇</span><span class="c" data-c="#2B3E9E">라피스 블루</span><span class="c" data-c="#D4B26A">샴페인 골드</span><span class="c" data-c="#EDE6D6">아이보리</span></div>
+<div class="swrow"><b>라이트 모드 · 낮의 노트</b><span class="c" data-c="#FAF7F0">종이 아이보리</span><span class="c" data-c="#1A1D24">잉크</span><span class="c" data-c="#9A7B3A">딥 골드</span><span class="c" data-c="#F3E2A9">금빛 형광펜</span></div>
+</div>
+<p class="note">색은 LAPIS 향수 포스터(청금석 라벨, 금색 뚜껑)와 프로필 유화(금빛 머리 장식)에서 뽑았어요. 포스터는 색을 고르는 데만 쓰고 사이트에는 넣지 않아요.</p>
+<h3>보는 사람별로 챙긴 것</h3>
+<ul>
+<li><b>평가자:</b> 필수 섹션을 메뉴에 모두 두고, GitHub 저장소 카드를 프로젝트 맨 위에 배치</li>
+<li><b>구독자:</b> Contents 섹션과 Hero의 "콘텐츠 보기" 버튼으로 유튜브 3개, 블로그 2개를 한곳에</li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section class="band alt" id="p5"><div class="wrap">
+<div class="sec-head"><h2>프롬프트 5 · 섹션별 글 초안 쓰기</h2><p>콘셉트가 정해진 뒤, 코드 없이 사이트에 들어갈 글부터 한 파일로 모았어요. 그리고 지금까지 한 일 중 빠진 게 없는지 검토를 같이 받았어요.</p></div>
+<div class="pair">
+<div>
+<div class="prompt"><div class="lab">그대로 쓴 프롬프트 <button class="copy" data-copy="t5" type="button">복사</button></div>
+<pre id="t5">(다듬은 03 문서 첨부)
+03번 다시 마무리했어. 앞에서 고른 콘셉트로, 포트폴리오 섹션별로 들어갈 글의 초안을 써 줘. 코드는 쓰지 마.
+- Hero: 인사말 한 줄, 부제 한 줄, CTA 버튼 2개 문구 (예: 프로젝트 보기, 연락하기)
+- About: 자기소개 3~5문장, 프로필 이미지 아이디어와 그 이미지의 alt 문구
+- Skills: 기술 목록을 "배우는 중 / 써 본 것 / 배울 예정"으로 나누기 (숙련도 %는 쓰지 않기)
+- Projects: GitHub 저장소 외에 소개할 학습 프로젝트 1~3개 (이름, 한 줄 설명)
+- Contact: 문의 폼 위에 들어갈 안내 문장
+- Footer: 저작권 문구, 소셜 링크 목록
+결과는 content.md로 저장할 수 있게 마크다운으로 정리해 줘.
+내가 말하지 않은 경력, 수상, 숫자는 지어내지 말고, 확인이 필요한 곳은 [확인 필요]로 표시해 줘.
+
+3번까지 한 항목중 빠진게 있는지 검토</pre></div>
+<div class="why"><h4>이 프롬프트가 잘 통한 이유</h4><ul>
+<li>섹션마다 문장 수와 형식을 정해 줘서, 바로 붙여 넣을 수 있는 글이 왔어요.</li>
+<li>"숙련도 %는 쓰지 않기", "숫자는 지어내지 말기"로 과장된 표현을 막았어요.</li>
+<li>[확인 필요] 표시를 정해 주니, 내가 답할 것만 맨 아래에 모였어요.</li>
+<li>마지막에 "빠진 게 있는지 검토"를 붙여서 문서의 실수까지 잡았어요.</li>
+</ul></div>
+</div>
+<div class="result">
+<span class="tag">받은 결과</span>
+<h3>content.md: 섹션별 글 초안</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>섹션</th><th>들어간 글</th></tr></thead>
+<tbody>
+<tr><td>Hero</td><td>인사말 "안녕하세요, Lapis입니다.", 큰 제목, 부제, 버튼 "프로젝트 보기 / 콘텐츠 보기", 두 번째 화면 WHO I AM</td></tr>
+<tr><td>About</td><td>기존 페이지 문장을 줄인 자기소개 5문장, 관심 분야 4개, 프로필 사진 배치와 alt 문구</td></tr>
+<tr><td>Skills</td><td>배우는 중 / 써 본 것 / 배울 예정, 각 5개</td></tr>
+<tr><td>Projects</td><td>GitHub 저장소 상태 문구, 학습 프로젝트 3개, LAPIS 브랜드 프로젝트 2개와 링크</td></tr>
+<tr><td>Journal · Contents</td><td>작업 방식 5단계, 탐구 질문 4개, 유튜브 3개와 블로그 2개 카드</td></tr>
+<tr><td>Contact · Footer</td><td>안내 문장 2줄, 폼 문구, © 2026 Lapis, 소셜 링크 7개</td></tr>
+</tbody></table></div>
+<h3>검토에서 찾은 것</h3>
+<ul>
+<li>올린 03 문서 뒤에 <b>예전 버전이 통째로 한 번 더 붙어 있어서</b> 정리했어요.</li>
+<li>보낸 GitHub 주소가 두 번 붙어 있어서 <code>https://github.com/modoofighting</code>으로 고쳤어요.</li>
+<li>기존 페이지에 있던 <b>프로젝트 링크</b>와 <b>두 번째 GitHub 계정</b>이 03 문서에서 빠져 있었어요.</li>
+<li>탐구 노트 메뉴 이름이 문서 안에서 서로 달랐어요.</li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="p6"><div class="wrap">
+<div class="sec-head"><h2>프롬프트 6 · README와 마무리 결정</h2><p>남은 [확인 필요]를 짧은 답으로 하나씩 정하고, 이미지가 들어간 README 초안을 받았어요.</p></div>
+<div class="pair">
+<div>
+<div class="prompt"><div class="lab">그대로 쓴 프롬프트 <button class="copy" data-copy="t6" type="button">복사</button></div>
+<pre id="t6">(프로필 이미지 첨부) 학습 프로젝트의 "배운 것" 한 줄씩 : 삭제, 프로필 교체, 책이 사람을 살리는 만화 그림은 적당한 곳에 배치, readme에 이미지도 반영</pre></div>
+<div class="why"><h4>이어서 한 말</h4><ul>
+<li>"탐구 노트 메뉴 이름은 Journal로 하고 art-ruby도 넣어줘. 만화도 사용하지 않을께. 배포는 아직 할게 아닌데 필요해?"</li>
+<li>(새 프로필 사진 첨부) "Hero 두 번째 버튼: 콘텐츠 보기, Python Quiz Program을 Projects에 넣기, Contact 폼을 실제로 전송, 나타나기 효과는 연결 지도에만 사용"</li>
+<li>NPU·Quiz 저장소 주소와 Formspree 안내문을 붙여 넣고 "내 사이트에 맞는 방법을 골라 줘"</li>
+</ul></div>
+<div class="why"><h4>이 프롬프트가 잘 통한 이유</h4><ul>
+<li>결정을 "항목: 답" 모양으로 한 줄에 모아 보내서 빠르게 반영됐어요.</li>
+<li>"배포는 아직인데 필요해?"처럼 순서를 되물어서, 지금 안 해도 되는 일을 미뤘어요.</li>
+<li>도구 안내문을 그대로 주고 "내 환경에 맞게 골라 줘"라고 해서, 과제 조건에 맞는 방법을 받았어요.</li>
+</ul></div>
+</div>
+<div class="result">
+<span class="tag">받은 결과</span>
+<h3>README 초안 (이미지 포함)</h3>
+<ul>
+<li>맨 위 프로필 사진, 2단계 Live Server 확인 화면을 넣었어요.</li>
+<li>과제 필수 항목: 프로젝트 설명, 사용 기술, 기능과 기준값(60px · 300px · threshold 0.2), 이벤트 → 상태 → 화면 흐름 4개</li>
+<li>배포 URL과 스크린샷 3장은 "배포 단계(9단계)에서 채워요"로 비워 뒀어요.</li>
+</ul>
+<h3>정한 것</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>항목</th><th>결정</th></tr></thead>
+<tbody>
+<tr><td>프로필</td><td>유화 → 일러스트 → Lapis 사진 (청금석빛 밤하늘과 금색 별자리 배경)</td></tr>
+<tr><td>Hero 버튼 ②</td><td>콘텐츠 보기</td></tr>
+<tr><td>학습 프로젝트</td><td>NPU(E1-3), Quiz(E1-2), 데이터 분석. "배운 것" 칸은 삭제</td></tr>
+<tr><td>탐구 노트 메뉴</td><td>Journal</td></tr>
+<tr><td>GitHub</td><td>modoofighting, art-ruby 두 계정</td></tr>
+<tr><td>만화 그림</td><td>쓰지 않음</td></tr>
+<tr><td>나타나기 효과</td><td>WHO I AM의 연결 지도에만</td></tr>
+<tr><td>문의 폼</td><td>Formspree로 실제 전송</td></tr>
+</tbody></table></div>
+<h3>Formspree는 어떤 방법으로?</h3>
+<p>안내문에는 HTML, Vanilla JS 라이브러리, React 세 가지가 있었지만, <b>라이브러리 없이 fetch + async/await로 직접 보내기</b>를 골랐어요.</p>
+<ul>
+<li>HTML 방식은 Formspree 페이지로 넘어가서 <code>preventDefault</code> 요구에 맞지 않아요.</li>
+<li>JS 라이브러리와 React는 과제의 "외부 라이브러리 금지"에 걸릴 수 있어요.</li>
+<li>직접 fetch로 보내면 이벤트 → 전송 상태 → 메시지 표시 흐름을 내 코드로 보여 줄 수 있어요.</li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section class="band alt" id="next"><div class="wrap">
+<div class="sec-head"><h2>다음에 쓸 프롬프트</h2><p>남은 단계에 맞춰 미리 만들어 둔 프롬프트예요. 아직 써 보지 않은 제안이라, 쓰고 나면 결과를 이 책에 추가해요.</p></div>
+<div class="next" id="nextList"></div>
+</div></section>
+
+<section class="band" id="tips"><div class="wrap">
+<div class="sec-head"><h2>잘 묻는 요령 여덟 가지</h2><p>프롬프트 1~6을 쓰면서 효과가 있었던 습관이에요.</p></div>
+<ul class="steps" id="tipList"></ul>
+</div></section>
+
+<footer class="band"><div class="wrap">
+<span>포트폴리오 과제 프롬프트북2 · modoofighting</span>
+<span>순수 HTML · CSS · JavaScript 과제 학습 기록</span>
+</div></footer>
+
+<script>
+{
+const steps=[
+['준비하기','프로그램 설치, 계정 만들기, 폴더 만들기',1],
+['HTML 뼈대','시맨틱 태그로 6개 섹션. alt와 label for-id 확인',0],
+['CSS 기본','변수(:root) 정의, 모바일 화면부터 꾸미기',0],
+['레이아웃·반응형','네비는 Flexbox, 카드는 Grid. 768px / 1024px',0],
+['JS 인터랙션','햄버거 메뉴, 부드러운 스크롤, 스크롤 탑, 네비 배경, 스크롤 애니메이션',0],
+['다크 모드','[data-theme="dark"] 변수 + 토글 + 로컬스토리지',0],
+['문의 폼 검사','빈 칸·이메일 형식 검사, 에러·성공 메시지',0],
+['GitHub API','fetch + async/await, 로딩·성공·에러·빈 상태',0],
+['배포와 제출','GitHub Pages, 스크린샷, README',1]
+];
+const NOW=2;
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.querySelectorAll('.c[data-c]').forEach(el=>el.style.setProperty('--sw',el.dataset.c));
+document.getElementById('rail').innerHTML=steps.map(([t,d],i)=>`<li class="${i===NOW?'now':i<NOW?'done':''}"><b>${i<NOW?'✓':i+1}</b><span>${esc(t)}${i===NOW?'<small>지금 여기</small>':''}</span></li>`).join('');
+document.getElementById('steps').innerHTML=steps.map(([t,d,me],i)=>`<li><b class="n">${i+1}</b><div><b>${esc(t)}</b>${me?'<span class="me">직접</span>':''}<span>${esc(d)}</span></div></li>`).join('');
+
+const next=[
+['HTML 뼈대','content.md의 글로 index.html 뼈대를 만들어 줘. header, nav(Home · About · Skills · Projects · Journal · Contents · Contact), main, section, article, footer를 쓰고, 각 태그를 왜 골랐는지 한 줄 주석으로 설명해 줘. 이미지 alt와 폼 label의 for-id 연결도 넣고, 인라인 style과 onclick은 쓰지 마.'],
+['3·4단계 · CSS','모바일 퍼스트로 css/style.css를 만들어 줘. 03 문서의 색과 글꼴(Cormorant Garamond, Noto Serif KR, Noto Sans KR)로, :root에는 라이트 모드(종이 아이보리, 잉크, 딥 골드)를, [data-theme="dark"]에는 다크 모드(미드나잇, 라피스 블루, 샴페인 골드)를 먼저 정의하고, 네비게이션은 Flexbox, 프로젝트 카드는 Grid(auto-fit, minmax)로 해 줘. 768px, 1024px 브레이크포인트를 쓰고, Flexbox와 Grid를 각각 왜 골랐는지 설명해 줘.'],
+['5단계 · 인터랙션 하나씩','햄버거 메뉴 토글 하나만 먼저 만들어 줘. querySelector, addEventListener, classList.toggle(\'active\')을 쓰고, 코드에서 "이벤트 → 상태 → 화면 변화"가 각각 어디인지 표시해 줘. 잘 됐는지 확인하는 방법도 알려 줘.'],
+['6단계 · 다크 모드','다크 모드 토글을 만들어 줘. 테마 상태를 변수 하나로 관리하고, 상태가 바뀌면 html의 data-theme과 로컬스토리지를 함께 바꾸게 해 줘. 새로고침 후에도 유지되는지 확인하는 방법도 알려 줘.'],
+['7단계 · 폼 검사','Contact 폼(이름, 이메일, 메시지)에 빈 칸 검사와 이메일 형식 검사를 넣어 줘. input 이벤트로 실시간 검사하고, 에러 메시지는 입력칸 바로 아래에 보여 줘. 제출할 때 event.preventDefault()를 쓰고, 라이브러리 없이 fetch + async/await로 https://formspree.io/f/myejprnw 에 보내 줘. 보내는 중 / 성공 / 실패 메시지도 보여 줘.'],
+['8단계 · GitHub API','modoofighting과 art-ruby 두 계정의 저장소(https://api.github.com/users/계정/repos)를 fetch와 async/await로 불러와 카드로 그려 줘. 로딩 / 성공 / 에러(재시도 버튼) / 빈 상태를 상태 변수 하나로 관리하고, 403(레이트 리밋)일 때도 에러 화면이 나오게 해 줘. map과 구조분해 할당을 쓰고 각각 왜 썼는지 설명해 줘.'],
+['9단계 · 배포와 README','GitHub Pages로 배포하는 방법을 클릭 단위로 알려 주고, 각 단계에 확인 방법을 붙여 줘. 배포가 끝나면 README 초안의 배포 URL 칸과 스크린샷 3장(데스크톱 / 모바일 / 다크 모드) 칸을 채우는 방법도 알려 줘.'],
+['막혔을 때','이 오류가 났어. 무슨 뜻인지 초등학생에게 설명하듯 알려 주고, 고치는 방법을 클릭 단위로 알려 줘. 내 운영체제는 Windows야. (여기에 오류 메시지를 통째로 붙여 넣기)']
+];
+document.getElementById('nextList').innerHTML=next.map(([t,p],i)=>`<div class="prompt"><div class="lab">${esc(t)} <button class="copy" data-copy="n${i}" type="button">복사</button></div><pre id="n${i}">${esc(p)}</pre></div>`).join('');
+
+const tips=[
+['내 수준을 먼저 말하기','"왕초보야"라고 밝히면 용어 설명과 단계가 훨씬 자세해져요.'],
+['범위를 좁히기','"코드는 쓰지 말고", "햄버거 메뉴 하나만"처럼 지금 받을 것만 요청해요.'],
+['결과 모양을 정해 주기','번호 목록, 5줄, 10단계 이내, 표처럼 원하는 형식을 적어요.'],
+['확인 방법을 같이 받기','단계마다 "잘 됐는지 확인하는 방법"을 받으면 막힌 곳을 바로 찾을 수 있어요.'],
+['내 정보를 채워 넣기','운영체제와 GitHub 아이디를 적으면 그대로 복사해 쓸 수 있는 답이 와요.'],
+['근거를 주고 지어내지 말라고 하기','이미 만든 페이지나 이미지를 주고 "내가 하지 않은 말은 지어내지 마"라고 하면 내 이야기만 담겨요.'],
+['결정은 "항목: 답"으로 모아 보내기','남은 질문에 "버튼: 콘텐츠 보기, 만화: 안 씀"처럼 한 줄씩 답하면 한 번에 정확히 반영돼요.'],
+['과제 조건에 맞는지 되묻기','도구 안내문을 붙여 넣고 "내 과제 조건에 맞는 방법을 골라 줘"라고 하면, 금지된 라이브러리를 피할 수 있어요.']
+];
+document.getElementById('tipList').innerHTML=tips.map(([t,d],i)=>`<li><b class="n">${i+1}</b><div><b>${esc(t)}</b><span>${esc(d)}</span></div></li>`).join('');
+
+document.addEventListener('click',async e=>{
+const b=e.target.closest('button.copy');if(!b)return;
+const el=document.getElementById(b.dataset.copy);if(!el)return;
+const text=el.textContent;
+try{await navigator.clipboard.writeText(text);b.textContent='복사됨'}
+catch(err){const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='선택됨'}
+setTimeout(()=>{b.textContent='복사'},1600);
+});
+}
+</script>
+</body>
+</html>

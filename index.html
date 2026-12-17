@@ -6,6 +6,30 @@
     <title>모두파이팅의 포트폴리오</title>
 </head>
 <body>
-    안녕하세요!
+    <main>
+        <p>안녕하세요!</p>
+        <section id="contact" aria-labelledby="contact-title">
+            <h1 id="contact-title">Let's Connect</h1>
+            <p>협업, 아이디어, 새로운 프로젝트에 대한 이야기를 기다립니다.</p>
+            <form id="contact-form" action="https://formspree.io/f/myejprnw" method="post" aria-describedby="contact-hint">
+                <p id="contact-hint">보내기를 누르면 메시지가 이메일로 전달됩니다.</p>
+                <p>
+                    <label for="contact-name">이름</label>
+                    <input id="contact-name" name="name" autocomplete="name" required>
+                </p>
+                <p>
+                    <label for="contact-email">이메일</label>
+                    <input id="contact-email" name="email" type="email" autocomplete="email" required>
+                </p>
+                <p>
+                    <label for="contact-message">메시지</label>
+                    <textarea id="contact-message" name="message" rows="5" required></textarea>
+                </p>
+                <button type="submit">보내기</button>
+                <p id="contact-status" role="status"></p>
+            </form>
+        </section>
+    </main>
+    <script src="js/main.js" defer></script>
 </body>
 </html>
