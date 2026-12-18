@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>포트폴리오 과제 프롬프트북2</title>
-<meta name="claude:search" content="순수 HTML, CSS, JavaScript로 반응형 포트폴리오 웹사이트를 만드는 과제를 AI에게 물어 가며 진행한 프롬프트 모음집입니다. 실제로 쓴 프롬프트와 받은 결과(과제 요약, 폴더 구조, 9단계 작업 순서, 개발 환경 설정 가이드, 인터뷰로 정한 사이트 콘셉트와 색, 섹션별 글 초안, README 초안과 마무리 결정)를 담았고, 프롬프트와 명령어를 복사 버튼으로 가져갈 수 있습니다. 흰 바탕에 노란 강조색의 문서형 페이지로, 프롬프트 노트나 학습 일지에 가깝습니다.">
+<meta name="claude:search" content="순수 HTML, CSS, JavaScript로 반응형 포트폴리오 웹사이트를 만드는 과제를 AI에게 물어 가며 진행한 프롬프트 모음집입니다. 실제로 쓴 프롬프트와 받은 결과(과제 요약, 폴더 구조, 9단계 작업 순서, 개발 환경 설정 가이드, 인터뷰로 정한 사이트 콘셉트와 색, 섹션별 글 초안, README 초안과 마무리 결정, 화면 설계)를 담았고, 프롬프트와 명령어를 복사 버튼으로 가져갈 수 있습니다. 흰 바탕에 노란 강조색의 문서형 페이지로, 프롬프트 노트나 학습 일지에 가깝습니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -130,6 +130,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
 <a href="#p4">프롬프트 4 · 아이디어와 콘셉트</a>
 <a href="#p5">프롬프트 5 · 섹션별 글 초안</a>
 <a href="#p6">프롬프트 6 · README와 마무리 결정</a>
+<a href="#p7">프롬프트 7 · 화면 설계</a>
 <a href="#next">다음 프롬프트</a>
 <a href="#tips">잘 묻는 요령</a>
 </div></nav>
@@ -155,7 +156,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
 </div>
 <aside class="rail" aria-label="작업 진행 상황">
 <div class="big">3 / 9단계</div>
-<div class="cap">콘셉트, 섹션별 글(content.md), README 초안까지 준비했어요. 다음은 CSS 기본이에요.</div>
+<div class="cap">콘셉트, 섹션별 글, README 초안, 화면 설계(design.md)까지 준비했어요. 다음은 HTML 뼈대 채우기와 CSS 기본이에요.</div>
 <ol id="rail"></ol>
 </aside>
 </div></header>
@@ -234,10 +235,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
 <pre class="tree">docs/
 ├── 01-과제-요약과-작업계획.md
 ├── 02-개발환경-설정과-첫-push.md
-└── 03-아이디어와-콘셉트-잡기.md
+├── 03-아이디어와-콘셉트-잡기.md
+├── 04-섹션별-글-초안.md
+└── 05-화면-설계.md
 
 프로젝트 맨 위
 ├── content.md      섹션별 글 초안
+├── design.md       화면 설계 (배치, Flex/Grid, 색, 글꼴, hover)
 └── README.md       이미지가 들어간 설명서 초안</pre>
 <ul>
 <li>문서마다 제목, 작성일, 체크박스로 된 할 일 목록이 있어요.</li>
@@ -483,12 +487,66 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
 </div>
 </div></section>
 
-<section class="band alt" id="next"><div class="wrap">
+<section class="band alt" id="p7"><div class="wrap">
+<div class="sec-head"><h2>프롬프트 7 · 화면 설계하기</h2><p>코드를 받기 전에, 어디에 무엇이 놓이고 어떤 파일에서 무슨 일을 하는지 먼저 설계도로 받았어요. 공부하면서 검토하려는 목적이에요.</p></div>
+<div class="pair">
+<div>
+<div class="prompt"><div class="lab">그대로 쓴 프롬프트 <button class="copy" data-copy="t7" type="button">복사</button></div>
+<pre id="t7">content.md 내용으로 포트폴리오 화면을 설계해 줘. 너가 코드를 짜주면 내가 작업하도록 만들어 줘. 어떻게 배치되고 어떤 작업을 하는지 내가 검토하고 공부하려고 해. 무엇을 배우고 무엇을 진행하는지 html영역인지? css영역인지 내용에 대해 구체적으로 알려줘. 공부하는 과정이야
+1) 데스크톱과 모바일 화면 배치를 텍스트 그림(네모와 글자)으로 그려 줘
+2) 각 영역에 Flexbox와 Grid 중 무엇을 쓸지, 이유를 한 줄씩
+   (조건: 내비게이션은 Flexbox, Projects 카드는 Grid)
+3) 색 변수 후보: 라이트와 다크 각각 배경, 글자, 포인트 색 (HEX 코드)
+4) Google Fonts 글꼴 1~2개 (한글이 잘 보이는 것)
+5) 마우스를 올렸을 때(hover) 어떤 효과를 줄지
+결과는 design.md로 저장할 수 있게 마크다운으로 정리해 줘.
+
+[content.md 붙여넣기]</pre></div>
+<div class="why"><h4>이어서 한 말</h4><ul>
+<li>"링크색 제안대로, 글꼴 두 개만, 보조색 좋아, 프롬프트북2에도 반영"</li>
+<li>"로고에 Cormorant Garamond를 더해줘"</li>
+</ul></div>
+<div class="why"><h4>이 프롬프트가 잘 통한 이유</h4><ul>
+<li>"공부하는 과정이야"라고 목적을 밝혀서, 답마다 HTML · CSS · JS 중 어디 일인지와 배울 단어가 붙었어요.</li>
+<li>번호로 받을 것 5가지를 정해서 빠짐없이 왔어요.</li>
+<li>조건(내비게이션은 Flexbox, 카드는 Grid)을 먼저 박아 두어 과제 요구와 어긋나지 않았어요.</li>
+<li>content.md를 함께 붙여 넣어, 그림 속 글이 실제 내 사이트 글이 됐어요.</li>
+</ul></div>
+</div>
+<div class="result">
+<span class="tag">받은 결과</span>
+<h3>design.md: 화면 설계도</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>장</th><th>내용</th></tr></thead>
+<tbody>
+<tr><td>읽는 법</td><td>모든 설명에 HTML(무엇이 있나) · CSS(어떻게 보이나) · JS(어떻게 움직이나) 표시</td></tr>
+<tr><td>화면 배치</td><td>데스크톱 · 모바일 전체 텍스트 그림, 카드 1 → 2 → 3열 그림, 크기별로 바뀌는 것 표</td></tr>
+<tr><td>Flexbox / Grid</td><td>20개 영역마다 선택과 이유 한 줄</td></tr>
+<tr><td>색 · 글꼴 · hover</td><td>변수 이름과 HEX, 명암비 검사, 글꼴 역할, hover 13곳과 공통 규칙</td></tr>
+<tr><td>섹션별 작업</td><td>섹션 10개마다 HTML · CSS · JS 할 일, 배우는 것, 확인 방법</td></tr>
+<tr><td>작업 방식</td><td>코드 받기 → 직접 입력 → Live Server 확인 → 커밋, 단계별로 볼 곳</td></tr>
+</tbody></table></div>
+<h3>정한 것</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>항목</th><th>결정</th></tr></thead>
+<tbody>
+<tr><td>라이트 링크 글자</td><td>딥 골드 #9A7B3A(명암비 3.73) 대신 진한 골드 #7A5F28(5.62). 딥 골드는 선 · 테두리용</td></tr>
+<tr><td>보조 글자색</td><td>다크 #A9A397 · 라이트 #5C5F66</td></tr>
+<tr><td>글꼴</td><td>제목 Noto Serif KR, 본문 Noto Sans KR, 로고만 Cormorant Garamond</td></tr>
+</tbody></table></div>
+<div class="sw">
+<div class="swrow"><b>새로 더한 색</b><span class="c" data-c="#7A5F28">링크 (라이트)</span><span class="c" data-c="#A9A397">보조 글자 (다크)</span><span class="c" data-c="#5C5F66">보조 글자 (라이트)</span></div>
+</div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="next"><div class="wrap">
 <div class="sec-head"><h2>다음에 쓸 프롬프트</h2><p>남은 단계에 맞춰 미리 만들어 둔 프롬프트예요. 아직 써 보지 않은 제안이라, 쓰고 나면 결과를 이 책에 추가해요.</p></div>
 <div class="next" id="nextList"></div>
 </div></section>
 
-<section class="band" id="tips"><div class="wrap">
+<section class="band alt" id="tips"><div class="wrap">
 <div class="sec-head"><h2>잘 묻는 요령 여덟 가지</h2><p>프롬프트 1~6을 쓰면서 효과가 있었던 습관이에요.</p></div>
 <ul class="steps" id="tipList"></ul>
 </div></section>
@@ -519,7 +577,7 @@ document.getElementById('steps').innerHTML=steps.map(([t,d,me],i)=>`<li><b class
 
 const next=[
 ['HTML 뼈대','content.md의 글로 index.html 뼈대를 만들어 줘. header, nav(Home · About · Skills · Projects · Journal · Contents · Contact), main, section, article, footer를 쓰고, 각 태그를 왜 골랐는지 한 줄 주석으로 설명해 줘. 이미지 alt와 폼 label의 for-id 연결도 넣고, 인라인 style과 onclick은 쓰지 마.'],
-['3·4단계 · CSS','모바일 퍼스트로 css/style.css를 만들어 줘. 03 문서의 색과 글꼴(Cormorant Garamond, Noto Serif KR, Noto Sans KR)로, :root에는 라이트 모드(종이 아이보리, 잉크, 딥 골드)를, [data-theme="dark"]에는 다크 모드(미드나잇, 라피스 블루, 샴페인 골드)를 먼저 정의하고, 네비게이션은 Flexbox, 프로젝트 카드는 Grid(auto-fit, minmax)로 해 줘. 768px, 1024px 브레이크포인트를 쓰고, Flexbox와 Grid를 각각 왜 골랐는지 설명해 줘.'],
+['3·4단계 · CSS','모바일 퍼스트로 css/style.css를 만들어 줘. design.md의 색 변수와 글꼴(제목 Noto Serif KR, 본문 Noto Sans KR, 로고만 Cormorant Garamond)로, :root에는 라이트 모드(종이 아이보리, 잉크, 딥 골드, 링크 #7A5F28)를, [data-theme="dark"]에는 다크 모드(미드나잇, 라피스 블루, 샴페인 골드)를 먼저 정의하고, 네비게이션은 Flexbox, 프로젝트 카드는 Grid(auto-fit, minmax)로 해 줘. 768px, 1024px 브레이크포인트를 쓰고, Flexbox와 Grid를 각각 왜 골랐는지 설명해 줘.'],
 ['5단계 · 인터랙션 하나씩','햄버거 메뉴 토글 하나만 먼저 만들어 줘. querySelector, addEventListener, classList.toggle(\'active\')을 쓰고, 코드에서 "이벤트 → 상태 → 화면 변화"가 각각 어디인지 표시해 줘. 잘 됐는지 확인하는 방법도 알려 줘.'],
 ['6단계 · 다크 모드','다크 모드 토글을 만들어 줘. 테마 상태를 변수 하나로 관리하고, 상태가 바뀌면 html의 data-theme과 로컬스토리지를 함께 바꾸게 해 줘. 새로고침 후에도 유지되는지 확인하는 방법도 알려 줘.'],
 ['7단계 · 폼 검사','Contact 폼(이름, 이메일, 메시지)에 빈 칸 검사와 이메일 형식 검사를 넣어 줘. input 이벤트로 실시간 검사하고, 에러 메시지는 입력칸 바로 아래에 보여 줘. 제출할 때 event.preventDefault()를 쓰고, 라이브러리 없이 fetch + async/await로 https://formspree.io/f/myejprnw 에 보내 줘. 보내는 중 / 성공 / 실패 메시지도 보여 줘.'],

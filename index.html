@@ -1,35 +1,460 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>모두파이팅의 포트폴리오</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LAPIS Lab | Lapis의 포트폴리오</title>
+  <meta name="description" content="지식과 기술, 인간에 대한 탐구를 연결해 콘텐츠와 서비스로 만드는 Lapis의 포트폴리오입니다.">
+
+  <!-- Google Fonts: 로고 / 제목 / 본문 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <main>
-        <p>안녕하세요!</p>
-        <section id="contact" aria-labelledby="contact-title">
-            <h1 id="contact-title">Let's Connect</h1>
-            <p>협업, 아이디어, 새로운 프로젝트에 대한 이야기를 기다립니다.</p>
-            <form id="contact-form" action="https://formspree.io/f/myejprnw" method="post" aria-describedby="contact-hint">
-                <p id="contact-hint">보내기를 누르면 메시지가 이메일로 전달됩니다.</p>
-                <p>
-                    <label for="contact-name">이름</label>
-                    <input id="contact-name" name="name" autocomplete="name" required>
-                </p>
-                <p>
-                    <label for="contact-email">이메일</label>
-                    <input id="contact-email" name="email" type="email" autocomplete="email" required>
-                </p>
-                <p>
-                    <label for="contact-message">메시지</label>
-                    <textarea id="contact-message" name="message" rows="5" required></textarea>
-                </p>
-                <button type="submit">보내기</button>
-                <p id="contact-status" role="status"></p>
-            </form>
-        </section>
-    </main>
-    <script src="js/main.js" defer></script>
+
+  <!-- ===== 1. HEADER ===== -->
+  <!-- header: 페이지 맨 위 영역(로고, 메뉴)을 뜻하는 시맨틱 태그 -->
+  <header class="site-header">
+    <a href="#home" class="logo">LAPIS Lab</a>
+
+    <!-- nav: 이동 링크 묶음이라 nav (aria-label로 "주요 메뉴"라고 이름 붙임) -->
+    <nav class="nav" aria-label="주요 메뉴">
+      <!-- ul: 순서가 없는 같은 종류의 목록이라 ul + li -->
+      <ul class="nav-list">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#journal">Journal</a></li>
+        <li><a href="#contents">Contents</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-buttons">
+      <!-- button: 이동이 아니라 동작(모드 바꾸기)이라 a가 아니라 button -->
+      <button type="button" class="theme-toggle" aria-label="다크 모드와 라이트 모드 바꾸기">다크</button>
+      <!-- button: 메뉴 열기 동작. aria-expanded는 열림 여부(지금은 닫힘=false) -->
+      <button type="button" class="menu-toggle" aria-label="메뉴 열기" aria-expanded="false">메뉴</button>
+    </div>
+  </header>
+
+  <!-- main: 페이지의 본문 전체. 한 페이지에 하나만 -->
+  <main>
+
+    <!-- ===== 2. HERO ===== -->
+    <!-- section: 주제가 하나(Hero)인 구역. id는 메뉴가 찾아오는 주소 -->
+    <section id="home" class="hero">
+      <p class="hero-est">EST. 2026</p>
+      <p class="hero-eyebrow">INTELLECTUAL EXPLORER · AI CREATOR</p>
+
+      <p class="hero-greeting">안녕하세요, Lapis입니다.</p>
+      <!-- h1: 페이지에서 가장 큰 제목. 한 번만 씀 -->
+      <h1 class="hero-title">
+        생각을 연결하고,<br>
+        <span class="hero-title-accent">가능성을 구현하다.</span>
+      </h1>
+      <p class="hero-sub">지식과 기술, 인간에 대한 탐구를 연결해 새로운 아이디어를 발견하고 콘텐츠와 서비스로 만들어 갑니다.</p>
+
+      <!-- div: 버튼 두 개를 묶는 의미 없는 상자(나중에 배치용) -->
+      <div class="hero-actions">
+        <!-- a: 다른 곳으로 이동하는 링크라 a -->
+        <a href="#projects" class="btn btn-primary">프로젝트 보기</a>
+        <a href="#contents" class="btn btn-outline">콘텐츠 보기</a>
+      </div>
+
+      <p class="hero-slogan">EXPLORE · CONNECT · CREATE</p>
+    </section>
+
+    <!-- ===== 3. WHO I AM (Home의 두 번째 화면) ===== -->
+    <!-- section: 주제가 하나(WHO I AM)인 구역 -->
+    <section id="who" class="who" aria-labelledby="who-title">
+      <h2 id="who-title" class="section-title">WHO I AM</h2>
+
+      <!-- ① 선언문 -->
+      <!-- p: 문단. mark는 중요한 낱말에 형광펜 표시를 하는 태그 -->
+      <p class="who-statement">
+        인간과 세상에 대한 호기심을 바탕으로 지식과 기술을 <mark>탐구</mark>하고,<br>
+        서로 다른 분야를 <mark>연결</mark>해 새로운 관점을 발견합니다.<br>
+        AI와 디지털 기술로 아이디어를 <mark>구현</mark>합니다.
+      </p>
+
+      <!-- ② 연결 지도 (나중에 JS: 화면에 들어오면 나타나기, threshold 0.2) -->
+      <!-- div: 지도 전체 상자. id는 JS가 나중에 찾아갈 이름 -->
+      <div class="map" id="connect-map">
+        <div class="map-node">
+          <h3 class="map-title">탐구 영역</h3>
+          <ul>
+            <li>심리</li>
+            <li>과학</li>
+            <li>철학</li>
+            <li>기술</li>
+          </ul>
+        </div>
+        <div class="map-node">
+          <h3 class="map-title">연결</h3>
+          <ul>
+            <li>AI · 기술</li>
+          </ul>
+        </div>
+        <div class="map-node">
+          <h3 class="map-title">결과물</h3>
+          <ul>
+            <li>콘텐츠</li>
+            <li>프로그램</li>
+            <li>서비스</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- ③ 네 개의 키워드 -->
+      <!-- ul: 같은 종류의 키워드 4개라 목록 -->
+      <ul class="keywords">
+        <li class="keyword">
+          <strong class="keyword-name">탐구 <span>Explore</span></strong>
+          <p>인간과 세상을 묻습니다</p>
+        </li>
+        <li class="keyword">
+          <strong class="keyword-name">연결 <span>Connect</span></strong>
+          <p>서로 다른 분야를 잇습니다</p>
+        </li>
+        <li class="keyword">
+          <strong class="keyword-name">통찰 <span>Insight</span></strong>
+          <p>보이지 않는 구조를 발견합니다</p>
+        </li>
+        <li class="keyword">
+          <strong class="keyword-name">구현 <span>Create</span></strong>
+          <p>아이디어를 콘텐츠와 서비스로 만듭니다</p>
+        </li>
+      </ul>
+
+      <!-- ④ 지금 탐구하고 있는 질문 (나중에 JS: 타이핑 효과) -->
+      <div class="question">
+        <p class="question-label">지금 탐구하고 있는 질문</p>
+        <!-- p 안의 span: 글자 일부만 따로 다룰 때 쓰는 상자. JS가 typing-text를 찾아 타이핑 효과를 줘요 -->
+        <p class="question-text">
+          “<span id="typing-text">지식과 경험을 연결하면 새로운 통찰을 만들어낼 수 있을까?</span>”<span class="cursor" aria-hidden="true">|</span>
+        </p>
+        <a href="#journal" class="question-link">탐구 노트 보기 →</a>
+      </div>
+    </section>
+
+    <!-- ===== 4. ABOUT ===== -->
+    <!-- section: 주제가 하나(About)인 구역 -->
+    <section id="about" class="about" aria-labelledby="about-title">
+      <h2 id="about-title" class="section-title">About</h2>
+      <p class="section-sub">질문에서 시작해, 통찰과 창작으로</p>
+
+      <div class="about-layout">
+        <!-- figure: 본문에 곁들이는 그림 한 묶음 -->
+        <figure class="about-photo">
+          <!-- img: 사진. alt는 사진을 못 볼 때 읽히는 설명, width/height는 자리를 미리 확보, lazy는 가까워지면 불러오기 -->
+          <img src="images/Lapis.png"
+               alt="남색 옷을 입고 턱을 괸 Lapis. 청금석빛 밤하늘과 금색 별자리가 뒤에 펼쳐져 있다."
+               width="1086" height="1448" loading="lazy">
+        </figure>
+
+        <div class="about-text">
+          <h3 class="about-name">Lapis | 생각의 경계를 넘어서</h3>
+          <p>정해진 길을 걷는 대신, 새로운 가능성이 있는 곳으로 시선을 돌렸습니다.</p>
+          <p>인간은 어떻게 생각하고 판단하는지, 지식과 기술은 어디에서 만나 새로운 가치를 만드는지 질문합니다.</p>
+          <p>이 질문에서 출발해 심리학, 뇌과학, 철학, 인공지능과 디지털 기술을 탐구합니다.</p>
+          <p>서로 다른 지식을 연결하고, 생각에 머물렀던 아이디어를 콘텐츠와 기술로 실험합니다.</p>
+          <p>LAPIS Lab은 호기심을 질문으로, 질문을 통찰로, 통찰을 새로운 창작으로 이어 가는 작업실입니다.</p>
+
+          <!-- ul: 관심 분야 4개라 목록. &amp;는 &를 글자로 보이게 쓰는 방법 -->
+          <ul class="interests">
+            <li class="interest">
+              <strong>Human Mind &amp; Behavior</strong>
+              <span>인간의 심리와 사고</span>
+            </li>
+            <li class="interest">
+              <strong>Knowledge Architecture</strong>
+              <span>지식의 연결과 구조화</span>
+            </li>
+            <li class="interest">
+              <strong>AI &amp; Intelligent Systems</strong>
+              <span>인공지능과 지능형 시스템</span>
+            </li>
+            <li class="interest">
+              <strong>Creation &amp; Implementation</strong>
+              <span>창작과 현실 구현</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 5. SKILLS ===== -->
+    <!-- section: 주제가 하나(Skills)인 구역 -->
+    <section id="skills" class="skills" aria-labelledby="skills-title">
+      <h2 id="skills-title" class="section-title">Skills</h2>
+      <p class="section-sub">지금 배우고, 써 보고, 앞으로 배울 기술</p>
+
+      <!-- div: 3덩어리를 묶는 바깥 상자(나중에 Grid) -->
+      <div class="skill-groups">
+        <div class="skill-group">
+          <h3 class="skill-group-title">배우는 중</h3>
+          <!-- ul: 기술 이름 목록 (3덩어리 모두 같은 구조) -->
+          <ul class="skill-list">
+            <li>Python</li>
+            <li>HTML · CSS</li>
+            <li>JavaScript</li>
+            <li>Git · GitHub</li>
+            <li>JSON · API</li>
+          </ul>
+        </div>
+
+        <div class="skill-group">
+          <h3 class="skill-group-title">써 본 것</h3>
+          <ul class="skill-list">
+            <li>ChatGPT</li>
+            <li>Claude Code</li>
+            <li>Codex</li>
+            <li>VS Code</li>
+            <li>Obsidian</li>
+          </ul>
+        </div>
+
+        <div class="skill-group">
+          <h3 class="skill-group-title">배울 예정</h3>
+          <ul class="skill-list">
+            <li>LLM · AI Agent</li>
+            <li>온톨로지 · 지식 구조화</li>
+            <li>자동화 시스템</li>
+            <li>데이터 분석</li>
+            <li>AI 서비스 개발</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 6. PROJECTS ===== -->
+    <!-- section: 주제가 하나(프로젝트)인 구역이라 section, aria-labelledby로 제목과 연결 -->
+    <section id="projects" class="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title" class="section-title">Projects</h2>
+      <p class="section-sub">생각을 결과물로 만든 기록</p>
+
+      <h3 class="group-title">GitHub 저장소</h3>
+      <p class="group-note">modoofighting, art-ruby 두 계정의 저장소를 자동으로 불러옵니다.</p>
+
+      <!-- div: 언어 필터 버튼이 들어갈 빈 상자. 버튼은 JS가 저장소 언어를 보고 만들어요 -->
+      <div class="filters" id="repo-filters" aria-label="언어별로 거르기"></div>
+
+      <!-- role="status": 상태 글이 바뀌면 화면 읽기 프로그램이 읽어 줘요. 처음엔 로딩 문구 -->
+      <p class="repo-status" id="repo-status" role="status">로딩 중...</p>
+      <!-- hidden: 에러일 때만 JS가 보여 줄 버튼. 이동이 아니라 동작이라 button -->
+      <button type="button" class="btn btn-outline" id="retry-button" hidden>다시 시도</button>
+      <!-- div: 저장소 카드가 들어갈 빈 상자. 카드는 JS가 만들어 채워요 -->
+      <div class="card-grid" id="repo-list"></div>
+
+      <h3 class="group-title">학습 프로젝트</h3>
+      <div class="card-grid">
+        <!-- article: 이것만 따로 떼어 내도 뜻이 통하는 독립된 카드라 article -->
+        <article class="card">
+          <h4 class="card-title">Mini NPU Simulator</h4>
+          <p class="card-text">MAC 연산과 필터 비교로 입력 패턴을 분류하는 Python 학습 프로젝트</p>
+          <a class="card-link" href="https://github.com/modoofighting/E1-3" target="_blank" rel="noopener">GitHub에서 보기 →</a>
+        </article>
+        <article class="card">
+          <h4 class="card-title">Python Quiz Program</h4>
+          <p class="card-text">클래스, 사용자 입력, JSON 저장, Git 버전 관리를 익힌 퀴즈 프로그램</p>
+          <a class="card-link" href="https://github.com/modoofighting/E1-2" target="_blank" rel="noopener">GitHub에서 보기 →</a>
+        </article>
+        <article class="card">
+          <h4 class="card-title">일본 YouTube 롱폼 트렌드 분석</h4>
+          <p class="card-text">일본 YouTube 롱폼 영상 632건(449채널, 60일치)을 분석해, 구독자가 적은 채널에서 잘 된 영상의 조건을 찾은 Python 리포트</p>
+          <a class="card-link" href="https://github.com/art-ruby/ia-codyssey/tree/main/assignments/M1-1" target="_blank" rel="noopener">GitHub에서 보기 →</a>
+        </article>
+      </div>
+
+      <h3 class="group-title">LAPIS 브랜드 프로젝트</h3>
+      <div class="card-grid">
+        <article class="card card-video">
+          <h4 class="card-title">The Muse of Lapis</h4>
+          <!-- video: 영상을 재생하는 태그. controls = 재생 버튼, preload="metadata" = 정보만 미리 받기 -->
+          <video class="card-media" src="videos/lapis-brand-ad.mp4" controls preload="metadata" width="720" height="1280" aria-label="LAPIS 향수 브랜드 광고 영상, 10초">
+            이 브라우저에서는 영상을 재생할 수 없습니다.
+          </video>
+          <p class="card-text">향수 브랜드 LAPIS의 9:16, 10초 숏폼 광고. 콘셉트부터 장면, 내레이션, 편집까지 생성형 AI로 제작</p>
+          <p class="card-meta">제작 도구: ChatGPT · Google Flow · OpenAI TTS · CapCut</p>
+          <a class="card-link" href="https://github.com/art-ruby/ia-codyssey/tree/main/assignments/B1-2" target="_blank" rel="noopener">제작 과정 보기 →</a>
+        </article>
+        <article class="card">
+          <h4 class="card-title">LAPIS 향 큐레이터</h4>
+          <p class="card-text">기분과 상황을 입력하면 향의 Top · Heart · Base 구성과 브랜드 카피를 만들어 주는 AI 웹 서비스</p>
+          <p class="card-meta">기술: 바닐라 JS · Vercel 서버리스(Python) · Gemini</p>
+          <a class="card-link" href="https://lapis-curator.vercel.app/" target="_blank" rel="noopener">서비스 열기 →</a>
+          <a class="card-link" href="https://github.com/art-ruby/ia-codyssey/tree/main/assignments/A1-3" target="_blank" rel="noopener">GitHub에서 보기 →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== 7. JOURNAL (라피스의 탐구 노트) ===== -->
+    <section id="journal" class="journal" aria-labelledby="journal-title">
+      <h2 id="journal-title" class="section-title">라피스의 탐구 노트</h2>
+      <p class="section-sub">질문을 결과물로 만들어 가는 과정</p>
+
+      <h3 class="group-title">작업 방식</h3>
+      <!-- ol: 순서가 있는 단계라서 ul이 아니라 ol (탐구 → 연결 → … 순서가 뜻이 있어요) -->
+      <ol class="cycle">
+        <li class="cycle-step">
+          <strong>탐구 <span>Explore</span></strong>
+          <p>인간과 세상에 대한 질문을 세웁니다.</p>
+        </li>
+        <li class="cycle-step">
+          <strong>연결 <span>Connect</span></strong>
+          <p>서로 다른 분야의 지식을 잇고 구조화합니다.</p>
+        </li>
+        <li class="cycle-step">
+          <strong>설계 <span>Design</span></strong>
+          <p>아이디어를 콘텐츠 · 프로그램 · 서비스로 설계합니다.</p>
+        </li>
+        <li class="cycle-step">
+          <strong>구현 <span>Build</span></strong>
+          <p>AI와 디지털 기술로 직접 만들어 봅니다.</p>
+        </li>
+        <li class="cycle-step">
+          <strong>검증 <span>Verify</span></strong>
+          <p>결과를 확인하고, 배운 것을 다음 탐구로 잇습니다.</p>
+        </li>
+      </ol>
+      <p class="cycle-note">탐구 → 연결 → 설계 → 구현 → 검증 → 다시 탐구</p>
+
+      <h3 class="group-title">탐구 질문</h3>
+      <div class="card-grid">
+        <article class="card question-card">
+          <h4 class="card-title">Human Mind &amp; Behavior</h4>
+          <p class="card-text">인간의 사고와 행동은 어떻게 형성되고 변화하는가?</p>
+        </article>
+        <article class="card question-card">
+          <h4 class="card-title">Knowledge System</h4>
+          <p class="card-text">지식과 경험을 연결하면 새로운 통찰을 만들어낼 수 있을까?</p>
+        </article>
+        <article class="card question-card">
+          <h4 class="card-title">AI Agent &amp; Automation</h4>
+          <p class="card-text">AI가 서로 협업하며 작업하는 시스템을 어떻게 구현할 수 있을까?</p>
+        </article>
+        <article class="card question-card">
+          <h4 class="card-title">AI-Powered Creation</h4>
+          <p class="card-text">개인의 아이디어를 AI를 통해 콘텐츠와 서비스로 구현할 수 있을까?</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== 8. CONTENTS ===== -->
+    <section id="contents" class="contents" aria-labelledby="contents-title">
+      <h2 id="contents-title" class="section-title">Contents</h2>
+      <p class="section-sub">정보와 이야기, 인간과 사회에 대한 관심을 바탕으로 유튜브 채널과 블로그를 운영합니다.</p>
+
+      <div class="card-grid">
+        <article class="card">
+          <p class="badge">YouTube</p>
+          <h3 class="card-title">Giants Gaze</h3>
+          <p class="card-text">거인의 관점에서 역사·인간·사회에 숨은 구조와 의미를 탐구</p>
+          <p class="card-meta">역사 · 사회</p>
+          <a class="card-link" href="https://www.youtube.com/@GiantsGaze" target="_blank" rel="noopener">채널 바로가기 →</a>
+        </article>
+        <article class="card">
+          <p class="badge">YouTube</p>
+          <h3 class="card-title">The Forbidden K</h3>
+          <p class="card-text">금기와 통념 너머, 역사와 사회의 숨은 이야기를 탐색</p>
+          <p class="card-meta">역사 · 사회</p>
+          <a class="card-link" href="https://www.youtube.com/@The_Forbidden_K" target="_blank" rel="noopener">채널 바로가기 →</a>
+        </article>
+        <article class="card">
+          <p class="badge">YouTube</p>
+          <h3 class="card-title">Wendy Reality</h3>
+          <p class="card-text">의인화된 고양이가 주인공인 코믹 스토리</p>
+          <p class="card-meta">코믹</p>
+          <a class="card-link" href="https://www.youtube.com/@WendyReality" target="_blank" rel="noopener">채널 바로가기 →</a>
+        </article>
+        <article class="card">
+          <p class="badge">Blog</p>
+          <h3 class="card-title">거인의 시선</h3>
+          <p class="card-text">현상과 사람의 행동을 관찰해 역사·심리·사회의 통찰을 기록</p>
+          <p class="card-meta">역사 · 심리 · 사회</p>
+          <a class="card-link" href="https://blog.naver.com/word01" target="_blank" rel="noopener">블로그 바로가기 →</a>
+        </article>
+        <article class="card">
+          <p class="badge">Blog</p>
+          <h3 class="card-title">창원 라이프 매거진</h3>
+          <p class="card-text">창원의 일상과 문화를 기록</p>
+          <p class="card-meta">일상 · 문화</p>
+          <a class="card-link" href="https://blog.naver.com/artisticjourney" target="_blank" rel="noopener">블로그 바로가기 →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== 9. CONTACT ===== -->
+    <section id="contact" class="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title" class="section-title">Let's Connect</h2>
+
+      <div class="contact-layout">
+        <div class="contact-intro">
+          <p>협업, 아이디어, 새로운 프로젝트에 대한 이야기를 기다립니다.</p>
+          <p>새로운 아이디어와 배움, 기술을 통한 가능성에 대해 함께 이야기하고 싶습니다.</p>
+        </div>
+
+        <!-- form: 입력칸을 묶고 "보내기"를 처리하는 태그. novalidate = 브라우저 기본 검사를 끄고 내가 만든 검사(JS)를 쓰기 -->
+        <!-- action/method: JS가 안 될 때를 위한 기본 전송 주소 (JS는 fetch로 같은 주소에 보내요) -->
+        <form class="contact-form" id="contact-form" action="https://formspree.io/f/myejprnw" method="POST" novalidate>
+          <div class="form-row">
+            <!-- label for="name" ↔ input id="name": 둘의 이름이 같아야 연결돼요. 글자를 눌러도 입력칸으로 가요 -->
+            <label for="name">이름</label>
+            <input type="text" id="name" name="name" placeholder="이름을 입력하세요" autocomplete="name" required aria-describedby="name-error">
+            <!-- 에러 글이 들어갈 자리. role="alert" = 에러가 생기면 바로 읽어 줘요 -->
+            <p class="form-error" id="name-error" role="alert"></p>
+          </div>
+
+          <div class="form-row">
+            <label for="email">이메일</label>
+            <!-- type="email": 모바일에서 @ 있는 키보드가 나와요. name="email"이면 Formspree에서 바로 답장할 수 있어요 -->
+            <input type="email" id="email" name="email" placeholder="example@email.com" autocomplete="email" required aria-describedby="email-error">
+            <p class="form-error" id="email-error" role="alert"></p>
+          </div>
+
+          <div class="form-row">
+            <label for="message">메시지</label>
+            <!-- textarea: 여러 줄 입력칸. input은 한 줄, textarea는 여러 줄 -->
+            <textarea id="message" name="message" rows="5" placeholder="전하고 싶은 이야기를 적어 주세요" required aria-describedby="message-error"></textarea>
+            <p class="form-error" id="message-error" role="alert"></p>
+          </div>
+
+          <!-- button type="submit": 누르면 폼이 제출돼요 (JS가 이 순간을 가로채서 검사해요) -->
+          <button type="submit" class="btn btn-primary" id="submit-button">보내기</button>
+          <p class="form-status" id="form-status" role="status">보내기를 누르면 메시지가 이메일로 전달됩니다.</p>
+        </form>
+      </div>
+    </section>
+
+
+  </main>
+
+  <!-- footer: 페이지 맨 아래 영역(저작권, 링크)을 뜻하는 태그. main 밖에 둬요 -->
+  <footer class="site-footer">
+    <!-- small: 저작권처럼 "작은 글씨 안내문"에 쓰는 태그 -->
+    <p class="footer-copy"><small>&copy; 2026 Lapis</small></p>
+
+    <!-- nav: 이동 링크 묶음이라 nav. 메뉴가 둘이라 aria-label로 구분해요 -->
+    <nav aria-label="소셜 링크">
+      <ul class="footer-links">
+        <li><a href="https://github.com/modoofighting" target="_blank" rel="noopener">GitHub · modoofighting</a></li>
+        <li><a href="https://github.com/art-ruby" target="_blank" rel="noopener">GitHub · art-ruby</a></li>
+        <li><a href="https://www.youtube.com/@GiantsGaze" target="_blank" rel="noopener">YouTube · Giants Gaze</a></li>
+        <li><a href="https://www.youtube.com/@The_Forbidden_K" target="_blank" rel="noopener">YouTube · The Forbidden K</a></li>
+        <li><a href="https://www.youtube.com/@WendyReality" target="_blank" rel="noopener">YouTube · Wendy Reality</a></li>
+        <li><a href="https://blog.naver.com/word01" target="_blank" rel="noopener">Blog · 거인의 시선</a></li>
+        <li><a href="https://blog.naver.com/artisticjourney" target="_blank" rel="noopener">Blog · 창원 라이프 매거진</a></li>
+      </ul>
+    </nav>
+  </footer>
+
+  <!-- button: 이동이 아니라 동작(맨 위로)이라 button. 글자 대신 화살표만 보일 거라 aria-label로 이름을 붙여요 -->
+  <button type="button" class="scroll-top" id="scroll-top" aria-label="맨 위로">↑</button>
+
 </body>
 </html>
