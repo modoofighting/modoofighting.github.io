@@ -272,6 +272,15 @@ const themeButton = document.querySelector('.theme-toggle');
 const themeRoot = document.documentElement;
 const THEME_KEY = 'lapis-theme';
 let theme = themeRoot.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+let userSelectedTheme = false;
+try { userSelectedTheme = ['light', 'dark'].includes(localStorage.getItem(THEME_KEY)); } catch (error) { /* 시스템 설정을 따릅니다. */ }
+systemTheme.addEventListener('change', (event) => {
+  if (!userSelectedTheme) {
+    theme = event.matches ? 'dark' : 'light';
+    applyTheme();
+  }
+});
 
 function applyTheme() {
   // ③ 화면 변화: 테마와 버튼 설명을 상태에 맞춰 바꿔요.
@@ -279,11 +288,6 @@ function applyTheme() {
   const isDark = theme === 'dark';
   themeButton.textContent = isDark ? '다크' : '라이트';
   themeButton.setAttribute('aria-label', isDark ? '라이트 모드로 바꾸기' : '다크 모드로 바꾸기');
-  try {
-    localStorage.setItem(THEME_KEY, theme);
-  } catch (error) {
-    // 저장소가 차단되어도 현재 페이지에서 전환은 가능해요.
-  }
 }
 
 if (themeButton) {
@@ -292,6 +296,104 @@ if (themeButton) {
   themeButton.addEventListener('click', () => {
     // ② 상태: 현재 테마를 반대로 바꿔요.
     theme = theme === 'dark' ? 'light' : 'dark';
+    userSelectedTheme = true;
+    try { localStorage.setItem(THEME_KEY, theme); } catch (error) { /* 현재 화면은 전환해요. */ }
     applyTheme();
   });
+}
+
+/* 9. GitHub 저장소와 언어별 필터 */
+const repoList = document.querySelector('#repo-list');
+const repoFilters = document.querySelector('#repo-filters');
+const repoStatus = document.querySelector('#repo-status');
+const retryButton = document.querySelector('#retry-button');
+const githubUsers = ['modoofighting', 'art-ruby'];
+let repositories = [];
+let selectedLanguage = '전체';
+
+function renderRepositories() {
+  // 상태: 선택한 언어로 목록을 걸러요.
+  const visible = selectedLanguage === '전체'
+    ? repositories : repositories.filter((repo) => repo.language === selectedLanguage);
+  repoList.replaceChildren();
+  repoStatus.textContent = visible.length ? `${visible.length}개의 저장소` : '표시할 프로젝트가 없습니다.';
+  visible.forEach((repo) => {
+    const card = document.createElement('article');
+    card.className = 'card';
+    const title = document.createElement('h4');
+    title.className = 'card-title';
+    title.textContent = `${repo.owner.login} / ${repo.name}`;
+    const description = document.createElement('p');
+    description.className = 'card-text';
+    description.textContent = repo.description || '설명이 없는 저장소입니다.';
+    const details = document.createElement('p');
+    details.className = 'card-text';
+    details.textContent = `${repo.language || '언어 미지정'} · ★ ${repo.stargazers_count}`;
+    const link = document.createElement('a');
+    link.className = 'card-link';
+    link.href = repo.html_url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = 'GitHub에서 보기 →';
+    card.append(title, description, details, link);
+    repoList.append(card);
+  });
+  repoFilters.querySelectorAll('button').forEach((button) => {
+    const active = button.dataset.language === selectedLanguage;
+    button.classList.toggle('is-active', active);
+    button.setAttribute('aria-pressed', String(active));
+  });
+}
+
+function renderFilters() {
+  const languages = [...new Set(repositories.map((repo) => repo.language).filter(Boolean))].sort();
+  repoFilters.replaceChildren();
+  if (!repositories.length) return;
+  ['전체', ...languages].forEach((language) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'filter-button';
+    button.dataset.language = language;
+    button.textContent = language;
+    // 이벤트 → 상태 → 화면 변화: 필터를 선택하고 카드 목록을 갱신해요.
+    button.addEventListener('click', () => {
+      selectedLanguage = language;
+      renderRepositories();
+    });
+    repoFilters.append(button);
+  });
+}
+
+async function fetchUserRepositories(user) {
+  const result = [];
+  for (let page = 1; ; page += 1) {
+    const response = await fetch(`https://api.github.com/users/${encodeURIComponent(user)}/repos?per_page=100&page=${page}`);
+    if (!response.ok) throw new Error(`GitHub API: ${response.status}`);
+    const batch = await response.json();
+    if (!Array.isArray(batch)) throw new Error('잘못된 저장소 응답');
+    result.push(...batch);
+    if (batch.length < 100) return result;
+  }
+}
+
+async function loadRepositories() {
+  repoStatus.textContent = '저장소를 불러오는 중...';
+  retryButton.hidden = true;
+  repoList.replaceChildren();
+  repoFilters.replaceChildren();
+  try {
+    const results = await Promise.all(githubUsers.map(fetchUserRepositories));
+    repositories = results.flat().sort((a, b) => new Date(b.updated_at) - new Date(a.updated_at));
+    selectedLanguage = '전체';
+    renderFilters();
+    renderRepositories();
+  } catch (error) {
+    repoStatus.textContent = '프로젝트를 불러올 수 없습니다. 잠시 후 다시 시도해 주세요.';
+    retryButton.hidden = false;
+  }
+}
+
+if (repoList && repoFilters && repoStatus && retryButton) {
+  retryButton.addEventListener('click', loadRepositories);
+  loadRepositories();
 }

@@ -1,8 +1,11 @@
-/* 화면을 그리기 전에 저장된 테마를 적용해요. */
+/* 저장된 선택이 없으면 시스템 테마를 적용합니다. */
 let initialTheme = 'dark';
 try {
-  if (localStorage.getItem('lapis-theme') === 'light') initialTheme = 'light';
+  const savedTheme = localStorage.getItem('lapis-theme');
+  initialTheme = savedTheme === 'light' || savedTheme === 'dark'
+    ? savedTheme
+    : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 } catch (error) {
-  // 저장소를 사용할 수 없어도 기본 다크 모드로 보여 줘요.
+  initialTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 }
 document.documentElement.setAttribute('data-theme', initialTheme);

@@ -1,0 +1,121 @@
+/* 연구 노트의 움직임 */
+.reading-progress{position:absolute;bottom:0;left:0;width:100%;height:3px;pointer-events:none}
+.reading-progress span{display:block;width:0;height:100%;background:var(--color-accent)}
+.nav-list a[aria-current]{color:var(--color-accent-text);font-weight:700}
+.hero-lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,0.7fr);align-items:center;gap:2rem}
+.constellation{position:relative;aspect-ratio:1;max-width:390px;width:100%;margin:auto;border:1px solid var(--color-border);border-radius:50%;background:radial-gradient(circle,rgba(80,120,210,.16),transparent 70%)}
+.constellation svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.constellation line{stroke:var(--color-accent);stroke-width:.5;opacity:.65}
+.constellation a,.constellation .gem{position:absolute;transform:translate(-50%,-50%);white-space:nowrap}
+.constellation a{font-size:.82rem;text-decoration:none;padding:.3rem;color:var(--color-text)}
+.constellation a:hover,.constellation a:focus-visible{color:var(--color-accent-text);text-decoration:underline}
+.constellation .gem{left:50%;top:50%;font-size:3rem;animation:gem-float 4s ease-in-out infinite}
+.star-a{left:25%;top:20%}.star-b{left:74%;top:18%}.star-c{left:13%;top:52%}.star-d{left:86%;top:53%}.star-e{left:26%;top:80%}.star-f{left:75%;top:80%}
+@keyframes gem-float{50%{transform:translate(-50%,-57%)}}
+.lab-pending{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.lab-pending.lab-visible{opacity:1;transform:none}
+.section-title.lab-visible::after{animation:line-draw .7s ease both}
+@keyframes line-draw{from{transform:scaleX(0);transform-origin:left}to{transform:scaleX(1);transform-origin:left}}
+.map.is-visible .map-node{animation:node-in .65s ease both}
+.map.is-visible .map-node:nth-child(2){animation-delay:.2s}.map.is-visible .map-node:nth-child(3){animation-delay:.4s}
+@keyframes node-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.keyword-ticker{overflow:hidden;border-block:1px solid var(--color-border);padding:.8rem 0;color:var(--color-accent-text)}
+.keyword-track{display:flex;width:max-content;gap:2rem;animation:slide-keywords 28s linear infinite}
+.keyword-ticker:hover .keyword-track,.keyword-ticker:focus-within .keyword-track{animation-play-state:paused}
+@keyframes slide-keywords{to{transform:translateX(-50%)}}
+[data-theme="dark"] .hero{background-image:radial-gradient(circle at 85% 18%,rgba(132,165,255,.22) 1px,transparent 2px),radial-gradient(circle at 55% 70%,rgba(212,178,106,.25) 1px,transparent 2px);background-size:93px 93px,137px 137px}
+[data-theme="dark"] .constellation{box-shadow:0 0 55px rgba(67,111,230,.18);background:radial-gradient(circle,rgba(50,85,180,.36),transparent 75%)}
+.lab-demo{margin-top:.8rem;padding:1rem;border:1px solid var(--color-border);border-radius:4px}
+.lab-demo summary{cursor:pointer;font-weight:700;color:var(--color-accent-text)}
+.lab-demo button,.lab-demo select,.character-button,.video-open{font:inherit;padding:.45rem .7rem;border:1px solid var(--color-border);border-radius:4px;color:var(--color-text);background:var(--color-bg);cursor:pointer}
+.npu-grid{display:grid;grid-template-columns:repeat(3,42px);gap:4px;margin:.8rem 0}
+.npu-grid button{width:42px;height:42px;padding:0}.npu-grid button[aria-pressed="true"]{background:var(--color-primary);color:white}
+.lab-demo fieldset{border:0;padding:0}.lab-demo label{display:block}
+.chart-bar{height:.6rem;background:var(--color-primary);border-radius:10px}.bar-wide{width:100%}.bar-narrow{width:9%;min-width:4px}
+.chart-row{margin:.7rem 0}.lab-small{font-size:.8rem;color:var(--color-text-sub)}
+dialog{max-width:min(90vw,700px);max-height:90vh;background:var(--color-bg);color:var(--color-text);border:1px solid var(--color-accent)}dialog::backdrop{background:rgba(0,0,0,.75)}dialog video{max-height:70vh;margin:auto}
+.about-photo{position:relative}.character-sparkle{position:absolute;color:var(--color-accent);font-size:1.6rem;animation:gem-float 4s ease-in-out infinite;top:7%;right:5%}
+@media(max-width:767px){.hero-lab{grid-template-columns:1fr}.constellation{max-width:300px}.hero-title{font-size:clamp(2.1rem,8vw,3rem)}}
+@media(prefers-reduced-motion:reduce){.lab-pending{opacity:1;transform:none}.keyword-track{animation:none}.constellation .gem,.character-sparkle,.map.is-visible .map-node{animation:none}}
+
+/* 별자리 바깥의 금빛 궤도를 천천히 회전시킵니다. */
+.constellation::before {
+  content: "";
+  position: absolute;
+  inset: 3%;
+  border: 2px dashed var(--color-accent);
+  border-radius: 50%;
+  opacity: .7;
+  pointer-events: none;
+  animation: orbit-rotation 18s linear infinite;
+}
+@keyframes orbit-rotation {
+  to { transform: rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .constellation::before { animation: none; }
+}
+/* 관심 분야가 가운데 보석 주위를 돌며 글자는 바로 세워 둡니다. */
+.constellation::before { animation: none; }
+.constellation a { animation: orbit-label 24s linear infinite; }
+.constellation .star-a { --orbit-x: -25%; --orbit-y: -30%; }
+.constellation .star-b { --orbit-x: 24%; --orbit-y: -32%; }
+.constellation .star-c { --orbit-x: -37%; --orbit-y: 2%; }
+.constellation .star-d { --orbit-x: 36%; --orbit-y: 3%; }
+.constellation .star-e { --orbit-x: -24%; --orbit-y: 30%; }
+.constellation .star-f { --orbit-x: 25%; --orbit-y: 30%; }
+.constellation a {
+  left: 50%;
+  top: 50%;
+  offset-path: circle(38% at 50% 50%);
+  offset-rotate: 0deg;
+}
+.constellation .star-a { offset-distance: 63%; }
+.constellation .star-b { offset-distance: 79%; }
+.constellation .star-c { offset-distance: 49%; }
+.constellation .star-d { offset-distance: 0%; }
+.constellation .star-e { offset-distance: 36%; }
+.constellation .star-f { offset-distance: 17%; }
+@keyframes orbit-label { to { offset-distance: 100%; } }
+.constellation:hover a, .constellation:focus-within a { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .constellation a { animation: none; }
+}.constellation .star-a { --orbit-start: 63%; }
+.constellation .star-b { --orbit-start: 79%; }
+.constellation .star-c { --orbit-start: 49%; }
+.constellation .star-d { --orbit-start: 0%; }
+.constellation .star-e { --orbit-start: 36%; }
+.constellation .star-f { --orbit-start: 17%; }
+@keyframes orbit-label {
+  from { offset-distance: var(--orbit-start); }
+  to { offset-distance: calc(var(--orbit-start) + 100%); }
+}
+.constellation svg { opacity: .18; }
+/* 별자리의 원형 테두리와 배경을 없애고 글자 움직임을 유지합니다. */
+.constellation, [data-theme="dark"] .constellation {
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+.constellation::before { content: none; }
+.constellation svg { display: none; }
+/* 관심 분야 카드는 포인터에 반응해 색이 부드럽게 바뀝니다. */
+.interest {
+  transition: background-color 250ms ease, border-color 250ms ease, color 250ms ease;
+}
+@media (hover: hover) {
+  .interest:hover {
+    background-color: #e9eefb;
+    border-color: #2b3e9e;
+    color: #1a285e;
+  }
+  [data-theme="dark"] .interest:hover {
+    background-color: #293b68;
+    border-color: #d4b26a;
+    color: #ffffff;
+  }
+  [data-theme="dark"] .interest:hover span { color: #e4ddcf; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .interest { transition: none; }
+}
