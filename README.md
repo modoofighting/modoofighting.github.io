@@ -1,19 +1,3 @@
-# LAPIS Lab
-
-> **생각을 연결하고, 가능성을 구현하다.**
-> 지식과 기술, 인간에 대한 탐구를 연결해 새로운 아이디어를 발견하고 콘텐츠와 서비스로 만들어 갑니다.
->
-> Explore · Connect · Create
-
-<p align="center">
-  <img src="images/Lapis.png" alt="남색 옷을 입고 턱을 괸 Lapis. 청금석빛 밤하늘과 금색 별자리가 뒤에 펼쳐져 있다." width="240">
-</p>
-
-지적 탐구자(Intellectual Explorer) Lapis의 포트폴리오 웹사이트입니다.
-웹 기초와 프론트엔드 과제로 제작 중인 반응형 사이트입니다. 현재 HTML과 CSS로 페이지를 구성했고, JavaScript 인터랙션은 다음 단계에서 구현합니다.
-
----
-
 ## 링크와 스크린샷
 
 - [GitHub Pages](https://modoofighting.github.io/)
