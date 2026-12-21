@@ -150,7 +150,8 @@ if (particleCanvas) {
   const area = particleCanvas.parentElement;
   area.addEventListener('pointermove', (event) => {
     const rect = area.getBoundingClientRect();
-    pointer = { x: event.clientX - rect.left, y: event.clientY - rect.top };
+    const { clientX, clientY } = event; // 객체 구조분해로 포인터 좌표를 꺼냅니다.
+    pointer = { x: clientX - rect.left, y: clientY - rect.top };
     if (reduced.matches) drawParticles(0);
   });
   area.addEventListener('pointerleave', () => { pointer = null; if (reduced.matches) drawParticles(0); });

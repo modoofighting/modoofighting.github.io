@@ -251,21 +251,6 @@
       <h2 id="projects-title" class="section-title"><span class="section-number">No. 03 /</span> Projects</h2>
       <p class="section-sub">생각을 결과물로 만든 기록</p>
 
-      <div hidden>
-      <h3 class="group-title">GitHub 저장소</h3>
-      <p class="group-note">modoofighting, art-ruby 두 계정의 저장소를 자동으로 불러옵니다.</p>
-
-      <!-- div: 언어 필터 버튼이 들어갈 빈 상자. 버튼은 JS가 저장소 언어를 보고 만들어요 -->
-      <div class="filters" id="repo-filters" aria-label="언어별로 거르기"></div>
-
-      <!-- role="status": 상태 글이 바뀌면 화면 읽기 프로그램이 읽어 줘요. 처음엔 로딩 문구 -->
-      <p class="repo-status" id="repo-status" role="status">로딩 중...</p>
-      <!-- hidden: 에러일 때만 JS가 보여 줄 버튼. 이동이 아니라 동작이라 button -->
-      <button type="button" class="btn btn-outline" id="retry-button" hidden>다시 시도</button>
-      <!-- div: 저장소 카드가 들어갈 빈 상자. 카드는 JS가 만들어 채워요 -->
-      <div class="card-grid" id="repo-list"></div>
-      </div>
-
       <h3 class="group-title">학습 프로젝트</h3>
       <div class="card-grid">
         <!-- article: 이것만 따로 떼어 내도 뜻이 통하는 독립된 카드라 article -->
@@ -494,8 +479,8 @@
 
   <!-- script: 기능(JS) 파일을 불러와요. 모든 태그가 만들어진 뒤에 읽도록 body 맨 끝에 둬요 -->
   <dialog id="video-dialog" aria-label="LAPIS 브랜드 영상"><button type="button" id="video-close">닫기</button><video src="videos/lapis-brand-ad.mp4" controls preload="metadata">이 브라우저는 영상을 지원하지 않습니다.</video></dialog>
-  <script src="js/main.js"></script>
-  <script src="js/lab.js"></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/lab.js" defer></script>
 
 </body>
 </html>

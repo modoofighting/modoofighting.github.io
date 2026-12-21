@@ -311,40 +311,42 @@ const githubUsers = ['modoofighting', 'art-ruby'];
 let repositories = [];
 let selectedLanguage = '전체';
 
+// 구조분해 할당으로 카드에 필요한 저장소 정보만 꺼냅니다.
+function createRepoCard({ name, description, language, stargazers_count, html_url, owner: { login } }) {
+  const card = document.createElement('article');
+  card.className = 'card';
+  const title = document.createElement('h4');
+  title.className = 'card-title';
+  title.textContent = `${login} / ${name}`;
+  const text = document.createElement('p');
+  text.className = 'card-text';
+  text.textContent = description || '설명이 없는 저장소입니다.';
+  const details = document.createElement('p');
+  details.className = 'card-text';
+  details.textContent = `${language || '언어 미지정'} · ★ ${stargazers_count}`;
+  const link = document.createElement('a');
+  link.className = 'card-link';
+  link.href = html_url;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  link.textContent = 'GitHub에서 보기 →';
+  card.append(title, text, details, link);
+  return card;
+}
+
 function renderRepositories() {
-  // 상태: 선택한 언어로 목록을 걸러요.
+  // 상태: 선택한 언어를 객체 구조분해로 꺼내 목록을 거릅니다.
   const visible = selectedLanguage === '전체'
-    ? repositories : repositories.filter((repo) => repo.language === selectedLanguage);
-  repoList.replaceChildren();
+    ? repositories : repositories.filter(({ language }) => language === selectedLanguage);
   repoStatus.textContent = visible.length ? `${visible.length}개의 저장소` : '표시할 프로젝트가 없습니다.';
-  visible.forEach((repo) => {
-    const card = document.createElement('article');
-    card.className = 'card';
-    const title = document.createElement('h4');
-    title.className = 'card-title';
-    title.textContent = `${repo.owner.login} / ${repo.name}`;
-    const description = document.createElement('p');
-    description.className = 'card-text';
-    description.textContent = repo.description || '설명이 없는 저장소입니다.';
-    const details = document.createElement('p');
-    details.className = 'card-text';
-    details.textContent = `${repo.language || '언어 미지정'} · ★ ${repo.stargazers_count}`;
-    const link = document.createElement('a');
-    link.className = 'card-link';
-    link.href = repo.html_url;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    link.textContent = 'GitHub에서 보기 →';
-    card.append(title, description, details, link);
-    repoList.append(card);
-  });
+  // map은 저장소 배열을 카드 요소 배열로 바꾸고, 화면에 한 번에 표시합니다.
+  repoList.replaceChildren(...visible.map(createRepoCard));
   repoFilters.querySelectorAll('button').forEach((button) => {
     const active = button.dataset.language === selectedLanguage;
     button.classList.toggle('is-active', active);
     button.setAttribute('aria-pressed', String(active));
   });
 }
-
 function renderFilters() {
   const languages = [...new Set(repositories.map((repo) => repo.language).filter(Boolean))].sort();
   repoFilters.replaceChildren();
