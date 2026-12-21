@@ -255,3 +255,33 @@ if (heroTitle && !reduceMotion.matches) {
     });
   }
 }
+
+
+/* 8. 다크 / 라이트 모드 전환 */
+const themeButton = document.querySelector('.theme-toggle');
+const themeRoot = document.documentElement;
+const THEME_KEY = 'lapis-theme';
+let theme = themeRoot.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+
+function applyTheme() {
+  // ③ 화면 변화: 테마와 버튼 설명을 상태에 맞춰 바꿔요.
+  themeRoot.setAttribute('data-theme', theme);
+  const isDark = theme === 'dark';
+  themeButton.textContent = isDark ? '다크' : '라이트';
+  themeButton.setAttribute('aria-label', isDark ? '라이트 모드로 바꾸기' : '다크 모드로 바꾸기');
+  try {
+    localStorage.setItem(THEME_KEY, theme);
+  } catch (error) {
+    // 저장소가 차단되어도 현재 페이지에서 전환은 가능해요.
+  }
+}
+
+if (themeButton) {
+  applyTheme();
+  // ① 이벤트: 버튼을 누르면
+  themeButton.addEventListener('click', () => {
+    // ② 상태: 현재 테마를 반대로 바꿔요.
+    theme = theme === 'dark' ? 'light' : 'dark';
+    applyTheme();
+  });
+}
