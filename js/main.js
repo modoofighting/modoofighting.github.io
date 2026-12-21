@@ -1,58 +1,46 @@
-const contactForm = document.querySelector('#contact-form');
-const contactStatus = document.querySelector('#contact-status');
-const submitButton = contactForm.querySelector('button[type="submit"]');
-const contactFields = [
-    { input: contactForm.elements.namedItem('name'), requiredMessage: '이름을 입력해 주세요.' },
-    { input: contactForm.elements.namedItem('email'), requiredMessage: '이메일을 입력해 주세요.' },
-    { input: contactForm.elements.namedItem('message'), requiredMessage: '메시지를 입력해 주세요.' },
-];
+/* LAPIS Lab | js/main.js */
 
-contactForm.noValidate = true;
+/* ============================================================
+   1. 햄버거 메뉴 토글
+   ============================================================ */
 
-contactForm.addEventListener('submit', async (event) => {
+// 화면에서 쓸 요소 2개를 찾아서 이름을 붙여 둬요
+const menuButton = document.querySelector('.menu-toggle');  // 햄버거 버튼
+const nav = document.querySelector('.nav');                  // 메뉴 전체
+
+// ① 이벤트: 햄버거 버튼을 "클릭"하면 안의 일을 해요
+menuButton.addEventListener('click', () => {
+
+  // ② 상태: 메뉴에 is-open 클래스를 붙였다 뗐다 해요
+  //    toggle은 붙였으면 true(열림), 뗐으면 false(닫힘)를 돌려줘요
+  const isOpen = nav.classList.toggle('is-open');
+
+  // ③ 화면 변화: CSS의 .nav.is-open 규칙이 메뉴를 보여 주거나 숨겨요 (style.css)
+  //    아래 세 줄은 버튼도 상태에 맞게 바꿔요
+  menuButton.textContent = isOpen ? '닫기' : '메뉴';                     // 눈에 보이는 글자
+  menuButton.setAttribute('aria-expanded', isOpen);                       // 화면 읽기 프로그램용: 열림 여부
+  menuButton.setAttribute('aria-label', isOpen ? '메뉴 닫기' : '메뉴 열기'); // 화면 읽기 프로그램용: 버튼 이름
+});
+
+// 2. 페이지 안 링크를 누르면 메뉴를 닫고 해당 위치로 이동해요.
+function closeMenu() {
+  nav.classList.remove('is-open');
+  menuButton.textContent = '메뉴';
+  menuButton.setAttribute('aria-expanded', 'false');
+  menuButton.setAttribute('aria-label', '메뉴 열기');
+}
+
+const pageLinks = document.querySelectorAll('a[href^="#"]');
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+pageLinks.forEach((link) => {
+  link.addEventListener('click', (event) => {
+    const targetId = link.getAttribute('href').slice(1);
+    const target = document.getElementById(targetId);
+    if (!target) return;
+
     event.preventDefault();
-    if (submitButton.disabled) return;
-
-    contactStatus.textContent = '';
-    let firstInvalidField;
-    for (const { input, requiredMessage } of contactFields) {
-        input.setCustomValidity(input.value.trim() ? '' : requiredMessage);
-        if (!input.validity.valid && !firstInvalidField) {
-            firstInvalidField = input;
-        }
-    }
-    if (firstInvalidField) {
-        contactStatus.textContent = firstInvalidField.validity.typeMismatch
-            ? '올바른 이메일 형식이 아닙니다. (예: example@email.com)'
-            : firstInvalidField.validationMessage;
-        firstInvalidField.focus();
-        return;
-    }
-
-    const payload = Object.fromEntries(
-        contactFields.map(({ input }) => [input.name, input.value.trim()])
-    );
-
-    submitButton.disabled = true;
-    contactStatus.textContent = '보내는 중...';
-
-    try {
-        const response = await fetch(contactForm.action, {
-            method: 'POST',
-            headers: {
-                Accept: 'application/json',
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify(payload),
-        });
-        if (!response.ok) {
-            throw new Error('Form submission failed');
-        }
-        contactForm.reset();
-        contactStatus.textContent = payload.name + '님, 메시지가 전송되었습니다. 감사합니다!';
-    } catch {
-        contactStatus.textContent = '메시지를 보내지 못했습니다. 잠시 후 다시 시도해 주세요.';
-    } finally {
-        submitButton.disabled = false;
-    }
+    closeMenu();
+    target.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+  });
 });
