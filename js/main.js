@@ -61,8 +61,8 @@ function validateContactField(field) {
   let error = '';
   if (!value) {
     error = { name: '이름을 입력해 주세요.', email: '이메일을 입력해 주세요.', message: '메시지를 입력해 주세요.' }[field.id];
-  } else if (field.id === 'email' && field.validity.typeMismatch) {
-    error = '올바른 이메일 주소를 입력해 주세요.';
+  } else if (field.id === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+    error = '이메일 형식을 확인해 주세요. (예: name@example.com)';
   }
   document.getElementById(`${field.id}-error`).textContent = error;
   field.closest('.form-row').classList.toggle('has-error', Boolean(error));
@@ -74,14 +74,20 @@ function validateContactField(field) {
 if (contactForm && submitButton && formStatus && contactFields.every(Boolean)) {
   contactForm.noValidate = true;
   contactFields.forEach((field) => {
+    // ① 이벤트: 칸을 떠난 뒤부터 입력할 때마다 검사해요.
+    field.addEventListener('blur', () => {
+      field.dataset.checked = 'true';
+      validateContactField(field);
+    });
     field.addEventListener('input', () => {
-      if (field.hasAttribute('aria-invalid')) validateContactField(field);
+      if (field.dataset.checked === 'true') validateContactField(field);
     });
   });
 
   // ① 이벤트: 보내기를 누르면 입력을 확인해요.
   contactForm.addEventListener('submit', async (event) => {
     event.preventDefault();
+    contactFields.forEach((field) => { field.dataset.checked = 'true'; });
     const results = contactFields.map(validateContactField);
     if (results.includes(false)) {
       formStatus.textContent = '입력 내용을 확인해 주세요.';
@@ -98,12 +104,16 @@ if (contactForm && submitButton && formStatus && contactFields.every(Boolean)) {
         headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
         body: JSON.stringify(Object.fromEntries(contactFields.map((field) => [field.name, field.value.trim()])))
       });
-      if (!response.ok) throw new Error('전송 실패');
-      // ③ 화면 변화: 성공하면 폼을 비우고 결과를 알려요.
-      contactForm.reset();
-      formStatus.textContent = '메시지를 보냈습니다. 감사합니다!';
+      if (response.ok) {
+        // ③ 화면 변화: 성공하면 폼을 비우고 결과를 알려요.
+        contactForm.reset();
+        contactFields.forEach((field) => { field.dataset.checked = ''; });
+        formStatus.textContent = '메시지를 보냈어요. 고맙습니다!';
+      } else {
+        formStatus.textContent = '보내지 못했어요. 잠시 뒤 다시 시도해 주세요.';
+      }
     } catch (error) {
-      formStatus.textContent = '메시지를 보내지 못했습니다. 잠시 후 다시 시도해 주세요.';
+      formStatus.textContent = '보내지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.';
     } finally {
       submitButton.disabled = false;
     }
