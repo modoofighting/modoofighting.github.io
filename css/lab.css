@@ -119,3 +119,23 @@ dialog{max-width:min(90vw,700px);max-height:90vh;background:var(--color-bg);colo
 @media (prefers-reduced-motion: reduce) {
   .interest { transition: none; }
 }
+/* 보석을 중심으로 연결되는 다각형 별자리 */
+.constellation .constellation-network { display:block; opacity:1; overflow:visible; }
+.constellation-network .network-shape { transform-origin:50% 50%; animation:network-drift 36s linear infinite; }
+.constellation-network polygon, .constellation-network path { fill:none; stroke:var(--color-accent); stroke-width:.35; opacity:.55; transition:opacity .4s, stroke .4s; }
+.constellation-network circle { fill:var(--color-primary); stroke:var(--color-bg); stroke-width:.5; transition:fill .4s; }
+[data-theme="dark"] .constellation-network circle { fill:#8ab8ff; }
+[data-theme="dark"] .constellation-network polygon, [data-theme="dark"] .constellation-network path { stroke:#86adff; opacity:.62; }
+@media (hover:hover) { .constellation:hover .constellation-network path, .constellation:hover .constellation-network polygon { opacity:1; stroke:var(--color-accent); } }
+.constellation:active .constellation-network path, .constellation:active .constellation-network polygon { opacity:1; stroke:var(--color-accent); }
+@keyframes network-drift { to { transform:rotate(360deg); } }
+@media (prefers-reduced-motion:reduce) { .constellation-network .network-shape { animation:none; } }
+/* 움직이는 점과 연결선 */
+.constellation .constellation-particles { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+/* 두 그룹의 너비를 같게 유지해 반복 경계에서 자연스럽게 이어집니다. */
+.keyword-track { gap: 0; }
+.keyword-group { display: flex; flex: none; white-space: nowrap; }
+.keyword-sequence { flex: none; padding-right: 2rem; }
+@media (prefers-reduced-motion: reduce) {
+  .keyword-ticker { overflow-x: auto; }
+}
