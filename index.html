@@ -152,9 +152,9 @@
         <!-- figure: 본문에 곁들이는 그림 한 묶음 -->
         <figure class="about-photo">
           <!-- img: 사진. alt는 사진을 못 볼 때 읽히는 설명, width/height는 자리를 미리 확보, lazy는 가까워지면 불러오기 -->
-          <img src="images/Lapis.png"
-               alt="남색 옷을 입고 턱을 괸 Lapis. 청금석빛 밤하늘과 금색 별자리가 뒤에 펼쳐져 있다."
-               width="1086" height="1448" loading="lazy">
+          <img src="images/Lapis%20character.png"
+               alt="책과 고양이 곁에 앉아 있는 라피스 캐릭터"
+               width="1254" height="1254" loading="lazy">
         </figure>
 
         <div class="about-text">
@@ -399,9 +399,9 @@
           <p>새로운 아이디어와 배움, 기술을 통한 가능성에 대해 함께 이야기하고 싶습니다.</p>
         </div>
 
-        <!-- form: 입력칸을 묶고 "보내기"를 처리하는 태그. novalidate = 브라우저 기본 검사를 끄고 내가 만든 검사(JS)를 쓰기 -->
+        <!-- form: 입력칸을 묶고 "보내기"를 처리하는 태그. JS가 실행될 때 자체 검사를 사용하고, JS가 없으면 브라우저 기본 검사를 사용해요 -->
         <!-- action/method: JS가 안 될 때를 위한 기본 전송 주소 (JS는 fetch로 같은 주소에 보내요) -->
-        <form class="contact-form" id="contact-form" action="https://formspree.io/f/myejprnw" method="POST" novalidate>
+        <form class="contact-form" id="contact-form" action="https://formspree.io/f/myejprnw" method="POST">
           <div class="form-row">
             <!-- label for="name" ↔ input id="name": 둘의 이름이 같아야 연결돼요. 글자를 눌러도 입력칸으로 가요 -->
             <label for="name">이름</label>

@@ -24,7 +24,9 @@ menuButton.addEventListener('click', () => {
 
 // 2. 페이지 안 링크를 누르면 메뉴를 닫고 해당 위치로 이동해요.
 function closeMenu() {
+  // ② 상태: 메뉴를 닫아요.
   nav.classList.remove('is-open');
+  // ③ 화면 변화: 버튼과 접근성 정보를 되돌려요.
   menuButton.textContent = '메뉴';
   menuButton.setAttribute('aria-expanded', 'false');
   menuButton.setAttribute('aria-label', '메뉴 열기');
@@ -34,13 +36,222 @@ const pageLinks = document.querySelectorAll('a[href^="#"]');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 pageLinks.forEach((link) => {
+  // ① 이벤트: 페이지 안 링크를 선택해요.
   link.addEventListener('click', (event) => {
     const targetId = link.getAttribute('href').slice(1);
     const target = document.getElementById(targetId);
     if (!target) return;
 
     event.preventDefault();
+    // ② 상태: 메뉴를 닫아요.
     closeMenu();
+    // ③ 화면 변화: 해당 위치로 이동해요.
     target.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth' });
   });
 });
+
+// 3. Contact: 입력 검사와 Formspree 전송
+const contactForm = document.querySelector('#contact-form');
+const submitButton = document.querySelector('#submit-button');
+const formStatus = document.querySelector('#form-status');
+const contactFields = ['name', 'email', 'message'].map((id) => document.getElementById(id));
+
+function validateContactField(field) {
+  const value = field.value.trim();
+  let error = '';
+  if (!value) {
+    error = { name: '이름을 입력해 주세요.', email: '이메일을 입력해 주세요.', message: '메시지를 입력해 주세요.' }[field.id];
+  } else if (field.id === 'email' && field.validity.typeMismatch) {
+    error = '올바른 이메일 주소를 입력해 주세요.';
+  }
+  document.getElementById(`${field.id}-error`).textContent = error;
+  field.closest('.form-row').classList.toggle('has-error', Boolean(error));
+  if (error) field.setAttribute('aria-invalid', 'true');
+  else field.removeAttribute('aria-invalid');
+  return !error;
+}
+
+if (contactForm && submitButton && formStatus && contactFields.every(Boolean)) {
+  contactForm.noValidate = true;
+  contactFields.forEach((field) => {
+    field.addEventListener('input', () => {
+      if (field.hasAttribute('aria-invalid')) validateContactField(field);
+    });
+  });
+
+  // ① 이벤트: 보내기를 누르면 입력을 확인해요.
+  contactForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const results = contactFields.map(validateContactField);
+    if (results.includes(false)) {
+      formStatus.textContent = '입력 내용을 확인해 주세요.';
+      contactFields[results.indexOf(false)].focus();
+      return;
+    }
+
+    // ② 상태: 전송 중에는 중복 제출을 막아요.
+    submitButton.disabled = true;
+    formStatus.textContent = '메시지를 보내는 중입니다...';
+    try {
+      const response = await fetch(contactForm.action, {
+        method: 'POST',
+        headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+        body: JSON.stringify(Object.fromEntries(contactFields.map((field) => [field.name, field.value.trim()])))
+      });
+      if (!response.ok) throw new Error('전송 실패');
+      // ③ 화면 변화: 성공하면 폼을 비우고 결과를 알려요.
+      contactForm.reset();
+      formStatus.textContent = '메시지를 보냈습니다. 감사합니다!';
+    } catch (error) {
+      formStatus.textContent = '메시지를 보내지 못했습니다. 잠시 후 다시 시도해 주세요.';
+    } finally {
+      submitButton.disabled = false;
+    }
+  });
+}
+
+
+/* 4. 스크롤 위치에 따른 헤더와 맨 위로 버튼 */
+const SCROLL_TOP_THRESHOLD = 300;
+const HEADER_SCROLL_THRESHOLD = 60;
+const scrollTopButton = document.querySelector('#scroll-top');
+const siteHeader = document.querySelector('.site-header');
+
+function updateScrollState() {
+  // ② 상태: 스크롤 위치가 각 기준을 넘었는지 확인해요.
+  const scrollPosition = window.scrollY;
+  // ③ 화면 변화: CSS가 클래스에 맞춰 버튼과 헤더를 표시해요.
+  scrollTopButton.classList.toggle('is-visible', scrollPosition > SCROLL_TOP_THRESHOLD);
+  siteHeader.classList.toggle('is-scrolled', scrollPosition > HEADER_SCROLL_THRESHOLD);
+}
+
+// ① 이벤트: 스크롤 하나로 두 상태를 함께 갱신해요.
+window.addEventListener('scroll', updateScrollState, { passive: true });
+updateScrollState(); // 새로고침했을 때도 현재 위치를 반영해요.
+
+// ① 이벤트: 맨 위로 버튼을 누르면 이동해요.
+scrollTopButton.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+});
+
+
+/* 5. 연결 지도가 보이면 한 번 나타내기 */
+const connectMap = document.querySelector('#connect-map');
+const MAP_SHOW_RATIO = 0.2;
+
+if (connectMap) {
+  if (reduceMotion.matches || !('IntersectionObserver' in window)) {
+    connectMap.classList.add('is-visible');
+  } else {
+    connectMap.classList.add('reveal-pending');
+    // ① 이벤트: 연결 지도가 화면과 겹치는지 관찰해요.
+    const mapObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting && entry.intersectionRatio >= MAP_SHOW_RATIO) {
+          // ② 상태: 나타남으로 바꾸고, 다시 관찰하지 않아요.
+          entry.target.classList.add('is-visible');
+          entry.target.classList.remove('reveal-pending');
+          observer.unobserve(entry.target);
+          // ③ 화면 변화: CSS가 연결 지도를 부드럽게 보여 줘요.
+        }
+      });
+    }, { threshold: MAP_SHOW_RATIO });
+    mapObserver.observe(connectMap);
+
+    // 관찰 중 움직임 줄이기를 켜도 지도를 바로 보여 줘요.
+    reduceMotion.addEventListener('change', (event) => {
+      if (event.matches) {
+        connectMap.classList.add('is-visible');
+        connectMap.classList.remove('reveal-pending');
+        mapObserver.unobserve(connectMap);
+      }
+    });
+  }
+}
+
+
+/* 6. 질문 문장을 한 글자씩 보여 주기 */
+const typingText = document.querySelector('#typing-text');
+const TYPING_DELAY = 80;
+const TYPING_SHOW_RATIO = 0.5;
+
+if (typingText) {
+  const originalText = typingText.textContent;
+  const letters = Array.from(originalText);
+  let index = 0;
+  let timerId = null;
+  let typingStarted = false;
+  let typingObserver = null;
+
+  function showFullText() {
+    if (timerId !== null) window.clearTimeout(timerId);
+    timerId = null;
+    typingText.textContent = originalText;
+    if (typingObserver) typingObserver.disconnect();
+  }
+
+  function typeNextLetter() {
+    // ② 상태: 다음에 보여 줄 글자 수를 늘려요.
+    index += 1;
+    // ③ 화면 변화: 현재까지의 글자를 화면에 표시해요.
+    typingText.textContent = letters.slice(0, index).join('');
+    if (index < letters.length) timerId = window.setTimeout(typeNextLetter, TYPING_DELAY);
+    else timerId = null;
+  }
+
+  // ① 이벤트: 질문이 화면에 들어오면 한 번 타이핑해요.
+  if (!reduceMotion.matches && 'IntersectionObserver' in window) {
+    typingText.setAttribute('aria-label', originalText);
+    typingText.textContent = '';
+    typingObserver = new IntersectionObserver((entries, observer) => {
+      if (entries.some((entry) => entry.isIntersecting && entry.intersectionRatio >= TYPING_SHOW_RATIO) && !typingStarted) {
+        typingStarted = true;
+        observer.disconnect();
+        typeNextLetter();
+      }
+    }, { threshold: TYPING_SHOW_RATIO });
+    typingObserver.observe(typingText.closest('.question'));
+    reduceMotion.addEventListener('change', (event) => {
+      if (event.matches) showFullText();
+    });
+  }
+}
+
+
+/* 7. 첫 화면 제목 타이핑 */
+const heroTitle = document.querySelector('.hero-title');
+if (heroTitle && !reduceMotion.matches) {
+  const firstLine = Array.from(heroTitle.childNodes).find((node) => node.nodeType === Node.TEXT_NODE && node.textContent.trim());
+  const accent = heroTitle.querySelector('.hero-title-accent');
+  if (firstLine && accent) {
+    const firstLetters = Array.from(firstLine.textContent.trim());
+    const secondLetters = Array.from(accent.textContent.trim());
+    const totalLetters = firstLetters.length + secondLetters.length;
+    let heroCount = 0;
+    let heroTimer = null;
+    heroTitle.setAttribute('aria-label', firstLetters.join('') + ' ' + secondLetters.join(''));
+    firstLine.textContent = '';
+    accent.textContent = '';
+
+    function typeHeroTitle() {
+      // ② 상태: 보여 줄 글자 수를 하나 늘려요.
+      heroCount += 1;
+      // ③ 화면 변화: 원래 줄바꿈과 강조 색상을 유지하며 글자를 보여 줘요.
+      firstLine.textContent = firstLetters.slice(0, heroCount).join('');
+      accent.textContent = secondLetters.slice(0, Math.max(0, heroCount - firstLetters.length)).join('');
+      if (heroCount < totalLetters) heroTimer = window.setTimeout(typeHeroTitle, TYPING_DELAY);
+      else heroTimer = null;
+    }
+
+    // ① 이벤트: 페이지를 열면 제목 타이핑을 시작해요.
+    typeHeroTitle();
+    reduceMotion.addEventListener('change', (event) => {
+      if (event.matches) {
+        if (heroTimer !== null) window.clearTimeout(heroTimer);
+        heroTimer = null;
+        firstLine.textContent = firstLetters.join('');
+        accent.textContent = secondLetters.join('');
+      }
+    });
+  }
+}

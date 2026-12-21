@@ -640,3 +640,24 @@ mark {                               /* 금빛 형광펜 밑줄 */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+
+/* 연결 지도: JS가 관찰할 때만 숨겨 두고, 한 번 나타나요. */
+.map.reveal-pending {
+  opacity: 0;
+  transform: translateY(24px);
+}
+.map {
+  transition: opacity 800ms ease, transform 800ms ease;
+}
+.map.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .map.reveal-pending, .map.is-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

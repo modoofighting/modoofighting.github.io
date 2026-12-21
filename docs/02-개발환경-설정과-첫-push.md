@@ -75,7 +75,7 @@ git --version
 
 ### 2-3. Git에 내 이름과 이메일 알려 주기 (컴퓨터당 딱 한 번)
 
-> 💡 **이메일은 무엇을 쓸까요?** GitHub 가입 때 쓴 이메일을 쓰면 돼요.
+> 💡 **이메일은 무엇을 쓸까요?** GitHub의 비공개 noreply 주소를 사용하세요.
 > 이메일을 공개하고 싶지 않다면: GitHub 오른쪽 위 프로필 사진 → **Settings** → 왼쪽 **Emails** → **Keep my email addresses private** 체크 → 그 아래 나오는 `숫자+modoofighting@users.noreply.github.com` 주소를 복사해서 쓰세요.
 
 아래 명령어를 하나씩 입력해요. (내 정보로 미리 채워 두었어요.)
@@ -85,7 +85,7 @@ git config --global user.name "modoofighting"
 ```
 
 ```bash
-git config --global user.email "skylandspace01@gmail.com"
+git config --global user.email "본인의-GitHub-noreply-주소"
 ```
 
 > ⚠️ **알아 두기:** 저장소가 Public이라서 커밋에 적힌 이메일은 **누구나 볼 수 있어요.** 공개하고 싶지 않다면 위의 💡 안내대로 `...@users.noreply.github.com` 주소를 대신 쓰세요. 지금 정하지 않아도 이 명령어를 다시 입력하면 언제든 바꿀 수 있어요.
