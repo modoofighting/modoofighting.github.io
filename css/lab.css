@@ -23,8 +23,8 @@
 .keyword-track{display:flex;width:max-content;gap:2rem;animation:slide-keywords 28s linear infinite}
 .keyword-ticker:hover .keyword-track,.keyword-ticker:focus-within .keyword-track{animation-play-state:paused}
 @keyframes slide-keywords{to{transform:translateX(-50%)}}
-[data-theme="dark"] .hero{background-image:radial-gradient(circle at 85% 18%,rgba(132,165,255,.22) 1px,transparent 2px),radial-gradient(circle at 55% 70%,rgba(212,178,106,.25) 1px,transparent 2px);background-size:93px 93px,137px 137px}
-[data-theme="dark"] .constellation{box-shadow:0 0 55px rgba(67,111,230,.18);background:radial-gradient(circle,rgba(50,85,180,.36),transparent 75%)}
+.theme-dark .hero{background-image:radial-gradient(circle at 85% 18%,rgba(132,165,255,.22) 1px,transparent 2px),radial-gradient(circle at 55% 70%,rgba(212,178,106,.25) 1px,transparent 2px);background-size:93px 93px,137px 137px}
+.theme-dark .constellation{box-shadow:0 0 55px rgba(67,111,230,.18);background:radial-gradient(circle,rgba(50,85,180,.36),transparent 75%)}
 .lab-demo{margin-top:.8rem;padding:1rem;border:1px solid var(--color-border);border-radius:4px}
 .lab-demo summary{cursor:pointer;font-weight:700;color:var(--color-accent-text)}
 .lab-demo button,.lab-demo select,.character-button,.video-open{font:inherit;padding:.45rem .7rem;border:1px solid var(--color-border);border-radius:4px;color:var(--color-text);background:var(--color-bg);cursor:pointer}
@@ -92,7 +92,7 @@ dialog{max-width:min(90vw,700px);max-height:90vh;background:var(--color-bg);colo
 }
 .constellation svg { opacity: .18; }
 /* 별자리의 원형 테두리와 배경을 없애고 글자 움직임을 유지합니다. */
-.constellation, [data-theme="dark"] .constellation {
+.constellation, .theme-dark .constellation {
   border: 0;
   background: none;
   box-shadow: none;
@@ -109,12 +109,12 @@ dialog{max-width:min(90vw,700px);max-height:90vh;background:var(--color-bg);colo
     border-color: #2b3e9e;
     color: #1a285e;
   }
-  [data-theme="dark"] .interest:hover {
+  .theme-dark .interest:hover {
     background-color: #293b68;
     border-color: #d4b26a;
     color: #ffffff;
   }
-  [data-theme="dark"] .interest:hover span { color: #e4ddcf; }
+  .theme-dark .interest:hover span { color: #e4ddcf; }
 }
 @media (prefers-reduced-motion: reduce) {
   .interest { transition: none; }
@@ -124,8 +124,8 @@ dialog{max-width:min(90vw,700px);max-height:90vh;background:var(--color-bg);colo
 .constellation-network .network-shape { transform-origin:50% 50%; animation:network-drift 36s linear infinite; }
 .constellation-network polygon, .constellation-network path { fill:none; stroke:var(--color-accent); stroke-width:.35; opacity:.55; transition:opacity .4s, stroke .4s; }
 .constellation-network circle { fill:var(--color-primary); stroke:var(--color-bg); stroke-width:.5; transition:fill .4s; }
-[data-theme="dark"] .constellation-network circle { fill:#8ab8ff; }
-[data-theme="dark"] .constellation-network polygon, [data-theme="dark"] .constellation-network path { stroke:#86adff; opacity:.62; }
+.theme-dark .constellation-network circle { fill:#8ab8ff; }
+.theme-dark .constellation-network polygon, .theme-dark .constellation-network path { stroke:#86adff; opacity:.62; }
 @media (hover:hover) { .constellation:hover .constellation-network path, .constellation:hover .constellation-network polygon { opacity:1; stroke:var(--color-accent); } }
 .constellation:active .constellation-network path, .constellation:active .constellation-network polygon { opacity:1; stroke:var(--color-accent); }
 @keyframes network-drift { to { transform:rotate(360deg); } }

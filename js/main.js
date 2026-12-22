@@ -271,21 +271,27 @@ if (heroTitle && !reduceMotion.matches) {
 const themeButton = document.querySelector('.theme-toggle');
 const themeRoot = document.documentElement;
 const THEME_KEY = 'lapis-theme';
-let theme = themeRoot.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+// 화면에 영향을 주는 대표 상태를 한곳에 둡니다.
+const STATE = {
+  theme: themeRoot.getAttribute('data-theme') === 'light' ? 'light' : 'dark',
+  userSelectedTheme: false,
+  repositories: [],
+  selectedLanguage: null
+};
 const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
-let userSelectedTheme = false;
-try { userSelectedTheme = ['light', 'dark'].includes(localStorage.getItem(THEME_KEY)); } catch (error) { /* 시스템 설정을 따릅니다. */ }
+try { STATE.userSelectedTheme = ['light', 'dark'].includes(localStorage.getItem(THEME_KEY)); } catch (error) { /* 시스템 설정을 따릅니다. */ }
 systemTheme.addEventListener('change', (event) => {
-  if (!userSelectedTheme) {
-    theme = event.matches ? 'dark' : 'light';
+  if (!STATE.userSelectedTheme) {
+    STATE.theme = event.matches ? 'dark' : 'light';
     applyTheme();
   }
 });
 
 function applyTheme() {
   // ③ 화면 변화: 테마와 버튼 설명을 상태에 맞춰 바꿔요.
-  themeRoot.setAttribute('data-theme', theme);
-  const isDark = theme === 'dark';
+  const isDark = STATE.theme === 'dark';
+  themeRoot.setAttribute('data-theme', STATE.theme);
+  themeRoot.classList.toggle('theme-dark', isDark);
   themeButton.textContent = isDark ? '다크' : '라이트';
   themeButton.setAttribute('aria-label', isDark ? '라이트 모드로 바꾸기' : '다크 모드로 바꾸기');
 }
@@ -295,9 +301,9 @@ if (themeButton) {
   // ① 이벤트: 버튼을 누르면
   themeButton.addEventListener('click', () => {
     // ② 상태: 현재 테마를 반대로 바꿔요.
-    theme = theme === 'dark' ? 'light' : 'dark';
-    userSelectedTheme = true;
-    try { localStorage.setItem(THEME_KEY, theme); } catch (error) { /* 현재 화면은 전환해요. */ }
+    STATE.theme = STATE.theme === 'dark' ? 'light' : 'dark';
+    STATE.userSelectedTheme = true;
+    try { localStorage.setItem(THEME_KEY, STATE.theme); } catch (error) { /* 현재 화면은 전환해요. */ }
     applyTheme();
   });
 }
@@ -326,9 +332,6 @@ const codysseyTasks = new Map([
     tools: 'Python · JSON · MAC 연산'
   }]
 ]);
-let repositories = [];
-let selectedLanguage = null;
-
 function createRepoCard({ name, language, stargazers_count, html_url }) {
   const { title, summary, tools } = codysseyTasks.get(name);
   const card = document.createElement('article');
@@ -353,31 +356,31 @@ function createRepoCard({ name, language, stargazers_count, html_url }) {
 }
 
 function renderRepositories() {
-  const visible = selectedLanguage === null
-    ? repositories
-    : repositories.filter(({ language }) => language === selectedLanguage);
+  const visible = STATE.selectedLanguage === null
+    ? STATE.repositories
+    : STATE.repositories.filter(({ language }) => language === STATE.selectedLanguage);
   repoStatus.textContent = visible.length
     ? `코디세이 과제 ${visible.length}개`
     : '표시할 프로젝트가 없습니다.';
   repoList.replaceChildren(...visible.map(createRepoCard));
 
   [...repoFilters.children].forEach((button, index) => {
-    const active = index === 0 ? selectedLanguage === null : button.textContent === selectedLanguage;
+    const active = index === 0 ? STATE.selectedLanguage === null : button.textContent === STATE.selectedLanguage;
     button.classList.toggle('is-active', active);
     button.setAttribute('aria-pressed', String(active));
   });
 }
 
 function renderFilters() {
-  const languages = [...new Set(repositories.map(({ language }) => language).filter(Boolean))].sort();
-  if (!repositories.length) return;
+  const languages = [...new Set(STATE.repositories.map(({ language }) => language).filter(Boolean))].sort();
+  if (!STATE.repositories.length) return;
   repoFilters.replaceChildren(...[null, ...languages].map((language) => {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'filter-button';
     button.textContent = language ?? '전체';
     button.addEventListener('click', () => {
-      selectedLanguage = language;
+      STATE.selectedLanguage = language;
       renderRepositories();
     });
     return button;
@@ -411,8 +414,8 @@ async function loadRepositories() {
   repoFilters.replaceChildren();
 
   try {
-    repositories = await fetchCodysseyRepositories();
-    selectedLanguage = null;
+    STATE.repositories = await fetchCodysseyRepositories();
+    STATE.selectedLanguage = null;
     renderFilters();
     renderRepositories();
   } catch (error) {

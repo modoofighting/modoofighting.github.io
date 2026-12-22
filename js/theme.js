@@ -9,3 +9,4 @@ try {
   initialTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 }
 document.documentElement.setAttribute('data-theme', initialTheme);
+document.documentElement.classList.toggle('theme-dark', initialTheme === 'dark');
