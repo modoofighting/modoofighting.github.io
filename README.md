@@ -15,6 +15,18 @@
 
 현재 모습과 실제 작동은 [공개 사이트](https://modoofighting.github.io/)에서 확인할 수 있습니다.
 
+## Live Server 실행 확인
+
+VS Code에서 프로젝트 폴더를 열고 `index.html`에 **Open with Live Server**를 실행했습니다. 현재 LAPIS Lab 첫 화면이 아래 로컬 주소에서 정상적으로 열리는 것을 확인했습니다.
+
+- [Live Server에서 LAPIS Lab 열기](http://127.0.0.1:5500/index.html) · 이 PC에서 Live Server 실행 중 접속할 수 있습니다.
+- 첫 화면, CSS 적용, JavaScript 실행, About의 프로필 이미지 표시를 확인했습니다.
+- CSS 2개, JavaScript 3개, 이미지 1개, 영상 1개가 모두 정상 응답했고 작업 폴더의 원본과 일치했습니다. 영상은 파일 응답까지 확인했습니다.
+
+![Live Server에서 확인한 현재 LAPIS Lab 첫 화면](images/screenshots/lapis-live-server-current.jpg)
+
+*현재 LAPIS Lab 첫 화면을 Live Server의 5500 포트에서 캡처했습니다.*
+
 ## 프로젝트를 만든 이유와 방향
 
 흩어져 있는 관심사와 결과물을 단순한 목록이 아니라 하나의 탐구 흐름으로 연결하고 싶었습니다. 첫 화면에서는 **“생각을 연결하고, 가능성을 구현하다”**라는 메시지를 전하고, 이후 자기소개와 기술, 프로젝트, 탐구 기록, 운영 중인 콘텐츠, 연락 방법 순으로 살펴볼 수 있게 구성했습니다.
