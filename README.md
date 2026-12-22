@@ -21,7 +21,9 @@ VS Code에서 프로젝트 폴더를 열고 `index.html`에 **Open with Live Ser
 
 - [Live Server에서 LAPIS Lab 열기](http://127.0.0.1:5500/index.html) · 이 PC에서 Live Server 실행 중 접속할 수 있습니다.
 - 첫 화면, CSS 적용, JavaScript 실행, About의 프로필 이미지 표시를 확인했습니다.
-- CSS 2개, JavaScript 3개, 이미지 1개, 영상 1개가 모두 정상 응답했고 작업 폴더의 원본과 일치했습니다. 영상은 파일 응답까지 확인했습니다.
+- 로컬 주소의 HTML이 정상 응답(HTTP 200)했습니다. Live Server가 자동 새로고침용으로 덧붙인 스크립트와 그 주변 공백을 제외하면 작업 폴더의 `index.html`과 같습니다.
+- CSS 2개, JavaScript 3개, 프로필 이미지 1개, 영상 1개도 HTTP 200으로 응답했고 파일 내용이 작업 폴더의 원본과 일치했습니다. 영상은 파일 응답까지 확인했습니다.
+- 실행 순서와 확인한 파일 목록은 [개발환경 작업 문서](docs/02-개발환경-설정과-첫-push.md#완성본을-live-server에서-확인한-기록)에 정리했습니다.
 
 ![Live Server에서 확인한 현재 LAPIS Lab 첫 화면](images/screenshots/lapis-live-server-current.jpg)
 

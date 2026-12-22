@@ -259,6 +259,28 @@ git push
 
 ---
 
+## 완성본을 Live Server에서 확인한 기록
+
+1. VS Code에서 `modoofighting.github.io` 프로젝트 폴더를 엽니다.
+2. `index.html`을 오른쪽 클릭하고 **Open with Live Server**를 선택합니다.
+3. [5500 포트의 LAPIS Lab](http://127.0.0.1:5500/index.html)에서 첫 화면과 About의 프로필 이미지가 보이는지 확인합니다. 이 주소는 Live Server가 실행 중인 PC에서 열립니다.
+
+| 확인 대상 | 결과 |
+| --- | --- |
+| `index.html` | HTTP 200. Live Server가 자동 새로고침에 쓰는 스크립트와 그 주변 공백을 제외하면 작업 파일과 일치합니다. |
+| `css/style.css`, `css/lab.css` | HTTP 200. 작업 파일과 내용이 일치합니다. |
+| `js/theme.js`, `js/main.js`, `js/lab.js` | HTTP 200. 작업 파일과 내용이 일치합니다. |
+| `images/Lapis character.png` | HTTP 200. 작업 파일과 내용이 일치하고, 기존 화면 확인에서 About에 표시됐습니다. |
+| `videos/lapis-brand-ad.mp4` | HTTP 200. 작업 파일과 내용이 일치합니다. |
+
+초기 실습에서는 ‘안녕하세요!’를 표시했고, 이후 완성본의 첫 화면을 같은 5500 포트에서 확인했습니다. 아래 두 기록을 비교할 수 있습니다.
+
+- [초기 실습 화면](../images/screenshots/first-live-server.png)
+- [완성본 첫 화면](../images/screenshots/lapis-live-server-current.jpg)
+
+---
+
+
 ## 자주 만나는 오류와 해결
 
 | 이런 글자가 나오면 | 이유 | 해결 |
