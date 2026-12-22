@@ -302,96 +302,126 @@ if (themeButton) {
   });
 }
 
-/* 9. GitHub 저장소와 언어별 필터 */
+/* 9. 코디세이 과제의 GitHub 저장소와 언어별 필터 */
 const repoList = document.querySelector('#repo-list');
 const repoFilters = document.querySelector('#repo-filters');
 const repoStatus = document.querySelector('#repo-status');
 const retryButton = document.querySelector('#retry-button');
-const githubUsers = ['modoofighting', 'art-ruby'];
-let repositories = [];
-let selectedLanguage = '전체';
 
-// 구조분해 할당으로 카드에 필요한 저장소 정보만 꺼냅니다.
-function createRepoCard({ name, description, language, stargazers_count, html_url, owner: { login } }) {
+// 과제 이름과 실제 작업 내용은 각 저장소 README를 바탕으로 작성했습니다.
+const codysseyTasks = new Map([
+  ['E1-1', {
+    title: '개발 워크스테이션 구축',
+    summary: 'WSL2 Ubuntu에서 터미널과 파일 권한을 실습하고 Docker로 컨테이너를 실행했습니다. Dockerfile, 바인드 마운트, 볼륨 영속성, Git·GitHub 연동을 확인했습니다.',
+    tools: 'WSL2 Ubuntu · Docker · Git'
+  }],
+  ['E1-2', {
+    title: '코디세이 기술 탐험 퀴즈',
+    summary: 'Python 터미널에서 퀴즈를 풀고 문제를 추가하거나 조회할 수 있게 만들었습니다. Quiz와 QuizGame으로 역할을 나누고 문제와 최고 점수를 state.json에 저장했습니다.',
+    tools: 'Python · JSON · Git'
+  }],
+  ['E1-3', {
+    title: 'Mini NPU Simulator',
+    summary: 'Python에서 입력과 필터의 곱을 누적하는 MAC 연산으로 +와 X를 판별했습니다. 여러 크기의 JSON 데이터를 일괄 처리하고 입력 크기별 연산 시간을 비교했습니다.',
+    tools: 'Python · JSON · MAC 연산'
+  }]
+]);
+let repositories = [];
+let selectedLanguage = null;
+
+function createRepoCard({ name, language, stargazers_count, html_url }) {
+  const { title, summary, tools } = codysseyTasks.get(name);
   const card = document.createElement('article');
   card.className = 'card';
-  const title = document.createElement('h4');
-  title.className = 'card-title';
-  title.textContent = `${login} / ${name}`;
-  const text = document.createElement('p');
-  text.className = 'card-text';
-  text.textContent = description || '설명이 없는 저장소입니다.';
-  const details = document.createElement('p');
-  details.className = 'card-text';
-  details.textContent = `${language || '언어 미지정'} · ★ ${stargazers_count}`;
-  const link = document.createElement('a');
-  link.className = 'card-link';
+  card.dataset.repo = name;
+  // 템플릿에 고정된 HTML 구조를 두고 API 데이터는 텍스트로 채웁니다.
+  card.innerHTML = `
+    <h4 class="card-title"></h4>
+    <p class="card-text"></p>
+    <p class="card-meta"></p>
+    <p class="card-meta"></p>
+    <a class="card-link" target="_blank" rel="noopener noreferrer"></a>
+  `;
+  const [heading, body, stack, meta, link] = card.children;
+  heading.textContent = `${name} · ${title}`;
+  body.textContent = summary;
+  stack.textContent = `실습 기술 ${tools}`;
+  meta.textContent = `GitHub 주요 언어 ${language || '미지정'} · ★ ${stargazers_count}`;
   link.href = html_url;
-  link.target = '_blank';
-  link.rel = 'noopener noreferrer';
-  link.textContent = 'GitHub에서 보기 →';
-  card.append(title, text, details, link);
+  link.textContent = `${name} 과제 README 보기 →`;
   return card;
 }
 
 function renderRepositories() {
-  // 상태: 선택한 언어를 객체 구조분해로 꺼내 목록을 거릅니다.
-  const visible = selectedLanguage === '전체'
-    ? repositories : repositories.filter(({ language }) => language === selectedLanguage);
-  repoStatus.textContent = visible.length ? `${visible.length}개의 저장소` : '표시할 프로젝트가 없습니다.';
-  // map은 저장소 배열을 카드 요소 배열로 바꾸고, 화면에 한 번에 표시합니다.
+  const visible = selectedLanguage === null
+    ? repositories
+    : repositories.filter(({ language }) => language === selectedLanguage);
+  repoStatus.textContent = visible.length
+    ? `코디세이 과제 ${visible.length}개`
+    : '표시할 프로젝트가 없습니다.';
   repoList.replaceChildren(...visible.map(createRepoCard));
-  repoFilters.querySelectorAll('button').forEach((button) => {
-    const active = button.dataset.language === selectedLanguage;
+
+  [...repoFilters.children].forEach((button, index) => {
+    const active = index === 0 ? selectedLanguage === null : button.textContent === selectedLanguage;
     button.classList.toggle('is-active', active);
     button.setAttribute('aria-pressed', String(active));
   });
 }
+
 function renderFilters() {
-  const languages = [...new Set(repositories.map((repo) => repo.language).filter(Boolean))].sort();
-  repoFilters.replaceChildren();
+  const languages = [...new Set(repositories.map(({ language }) => language).filter(Boolean))].sort();
   if (!repositories.length) return;
-  ['전체', ...languages].forEach((language) => {
+  repoFilters.replaceChildren(...[null, ...languages].map((language) => {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'filter-button';
-    button.dataset.language = language;
-    button.textContent = language;
-    // 이벤트 → 상태 → 화면 변화: 필터를 선택하고 카드 목록을 갱신해요.
+    button.textContent = language ?? '전체';
     button.addEventListener('click', () => {
       selectedLanguage = language;
       renderRepositories();
     });
-    repoFilters.append(button);
-  });
+    return button;
+  }));
 }
 
-async function fetchUserRepositories(user) {
-  const result = [];
+async function fetchCodysseyRepositories() {
+  const found = new Map();
   for (let page = 1; ; page += 1) {
-    const response = await fetch(`https://api.github.com/users/${encodeURIComponent(user)}/repos?per_page=100&page=${page}`);
-    if (!response.ok) throw new Error(`GitHub API: ${response.status}`);
+    const response = await fetch(`https://api.github.com/users/modoofighting/repos?per_page=100&page=${page}`);
+    if (!response.ok) {
+      const error = new Error(`GitHub API: ${response.status}`);
+      error.status = response.status;
+      throw error;
+    }
     const batch = await response.json();
     if (!Array.isArray(batch)) throw new Error('잘못된 저장소 응답');
-    result.push(...batch);
-    if (batch.length < 100) return result;
+    for (const repo of batch) {
+      if (codysseyTasks.has(repo.name)) found.set(repo.name, repo);
+    }
+    if (found.size === codysseyTasks.size || batch.length < 100) break;
   }
+  return [...codysseyTasks.keys()].filter((name) => found.has(name)).map((name) => found.get(name));
 }
 
 async function loadRepositories() {
+  repoList.setAttribute('aria-busy', 'true');
   repoStatus.textContent = '저장소를 불러오는 중...';
   retryButton.hidden = true;
   repoList.replaceChildren();
   repoFilters.replaceChildren();
+
   try {
-    const results = await Promise.all(githubUsers.map(fetchUserRepositories));
-    repositories = results.flat().sort((a, b) => new Date(b.updated_at) - new Date(a.updated_at));
-    selectedLanguage = '전체';
+    repositories = await fetchCodysseyRepositories();
+    selectedLanguage = null;
     renderFilters();
     renderRepositories();
   } catch (error) {
-    repoStatus.textContent = '프로젝트를 불러올 수 없습니다. 잠시 후 다시 시도해 주세요.';
+    repoStatus.textContent = [403, 429].includes(error?.status)
+      ? `프로젝트를 불러올 수 없습니다. GitHub API 요청이 제한되었습니다 (${error.status}). 잠시 후 다시 시도해 주세요.`
+      : '프로젝트를 불러올 수 없습니다. 잠시 후 다시 시도해 주세요.';
     retryButton.hidden = false;
+  } finally {
+    repoList.setAttribute('aria-busy', 'false');
   }
 }
 
