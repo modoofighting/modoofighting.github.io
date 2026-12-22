@@ -13,7 +13,7 @@
 | --- | --- | --- |
 | ![데스크톱 메인 화면 시안](images/screenshots/desktop.png) | ![모바일 메인 화면 시안](images/screenshots/mobile.png) | ![현재 공개 사이트의 다크 모드 화면](images/screenshots/dark-current.jpg) |
 
-현재 모습과 실제 작동은 [공개 사이트](https://modoofighting.github.io/)에서 확인할 수 있습니다.
+현재 모습과 실제 작동은 [공개 사이트](https://modoofighting.github.io/)에서 확인
 
 ## Live Server 실행 확인
 
@@ -27,28 +27,28 @@
 | 다크 모드 화면 | ![다크 모드 화면](images/screenshots/dark-current.jpg) |
 | GitHub API 프로젝트 목록과 언어 필터 | ![프로젝트 카드와 언어 필터](images/screenshots/lapis-codyssey-projects.jpg) |
 
-`index.html`에는 `width=device-width, initial-scale=1.0` viewport 설정이 있습니다. CSS는 모바일 기본 배치에서 시작하고, `style.css`의 768px·1024px 미디어 쿼리와 `lab.css`의 767px 이하 규칙에서 화면 배치를 조정합니다.
+`index.html`에는 `width=device-width, initial-scale=1.0` viewport 설정이 있습니다. CSS는 모바일 기본 배치에서 시작하고, `style.css`의 768px·1024px 미디어 쿼리와 `lab.css`의 767px 이하 규칙에서 화면 배치를 조정
 
-- **기본(모바일):** 한 열과 세로 메뉴로 구성해 좁은 화면에서도 본문을 바로 읽을 수 있습니다.
-- **768px 이상:** 태블릿에서 공간이 생기는 소개·기술·카드 영역을 두세 열로 넓힙니다.
-- **1024px 이상:** 데스크톱에서 메뉴를 가로로 펼치고 콘텐츠의 최대 너비와 여백을 키웁니다.
+- **기본(모바일):** 한 열과 세로 메뉴로 구성해 좁은 화면에서도 본문 읽기 가능
+- **768px 이상:** 태블릿에서 공간이 생기는 소개·기술·카드 영역을 두세 열로 넓힘.
+- **1024px 이상:** 데스크톱에서 메뉴를 가로로 펼치고 콘텐츠의 최대 너비와 여백을 키움
 
-작업 화면은 390px 모바일 시안, 다크 모드, 실제 GitHub API 카드 캡처로 확인할 수 있습니다. 메뉴 열기, 테마 전환, 입력 오류는 아래의 실행 순서로 재현할 수 있습니다.
+작업 화면은 390px 모바일 시안, 다크 모드, 실제 GitHub API 카드 캡처로 확인. 메뉴 열기, 테마 전환, 입력 오류는 아래의 실행 순서로 재현 가능
 
-Live Server에서 직접 확인한 결과, 모바일 메뉴는 눌렀을 때 열리고 `aria-expanded`가 바뀌었습니다. 테마 버튼은 `.theme-dark`와 `data-theme`을 함께 갱신했고 새로고침 뒤에도 선택한 모드가 남았습니다. 잘못된 이메일을 입력하고 필드에서 벗어나면 형식 오류가 표시됐습니다. GitHub API 응답에서는 저장소 세 카드가 나타났고 Python 필터를 누르면 E1-2 한 장만 남았습니다.
+모바일 메뉴는 눌렀을 때 열리고 `aria-expanded`가 바뀌고, 테마 버튼은 `.theme-dark`와 `data-theme`을 함께 갱신했고 새로고침 뒤에도 선택한 모드가 남음. 잘못된 이메일을 입력하고 필드에서 벗어나면 형식 오류가 표시.
 
-| 확인 항목 | 실제 확인 결과 | 화면 자료 |
-| --- | --- | --- |
-| 390px 반응형 | 모바일 한 열 레이아웃과 접힌 메뉴 표시 | [모바일 화면](images/screenshots/mobile.png) |
-| 메뉴 | 버튼 클릭으로 메뉴가 열리고 `aria-expanded="true"`로 변경. 메뉴 링크에는 닫기 처리가 연결됨 | 현재 Live Server에서 재현 |
-| 테마 | 버튼 클릭으로 클래스·속성이 함께 바뀌고 새로고침 뒤 선택 유지 | [다크 모드 화면](images/screenshots/dark-current.jpg) |
-| 스크롤 | Contact 화면에서 맨 위로 버튼이 나타남. 버튼 클릭 처리도 첫 화면으로 이동하도록 연결됨 | 현재 Live Server에서 재현 |
-| GitHub API | 실제 응답 카드 3개 표시, Python 선택 시 E1-2 한 개 표시 | [프로젝트 화면](images/screenshots/lapis-codyssey-projects.jpg) |
-| 폼 검증 | `wrong-email` 입력 후 필드 이탈 시 이메일 형식 오류 표시. 유효하지 않아 전송은 시작되지 않음 | Contact에서 같은 순서로 재현 |
+| 확인 항목      | 실제 확인 결과                                                        | 화면 자료                                                     |
+| ---------- | --------------------------------------------------------------- | --------------------------------------------------------- |
+| 390px 반응형  | 모바일 한 열 레이아웃과 접힌 메뉴 표시                                          | [모바일 화면](images/screenshots/mobile.png)                   |
+| 메뉴         | 버튼 클릭으로 메뉴가 열리고 `aria-expanded="true"`로 변경. 메뉴 링크에는 닫기 처리가 연결됨. | 현재 Live Server에서 재현                                       |
+| 테마         | 버튼 클릭으로 클래스·속성이 함께 바뀌고 새로고침 뒤 선택 유지                             | [다크 모드 화면](images/screenshots/dark-current.jpg)           |
+| 스크롤        | Contact 화면에서 맨 위로 버튼이 나타남. 버튼 클릭 처리도 첫 화면으로 이동하도록 연결됨           | 현재 Live Server에서 재현                                       |
+| GitHub API | 실제 응답 카드 3개 표시, Python 선택 시 E1-2 한 개 표시                         | [프로젝트 화면](images/screenshots/lapis-codyssey-projects.jpg) |
+| 폼 검증       | `wrong-email` 입력 후 필드 이탈 시 이메일 형식 오류 표시. 유효하지 않아 전송은 시작되지 않음    | Contact에서 같은 순서로 재현                                       |
 
-API의 로딩·빈 목록·403/429·네트워크 오류·재시도 성공은 `loadRepositories()`의 분기로 처리합니다. 화면 캡처에는 실제 성공 목록을 넣고, 예외 상태는 코드를 읽지 않아도 재현할 수 있도록 아래 단계와 상태 문구를 설명합니다.
+API의 로딩·빈 목록·403/429·네트워크 오류·재시도 성공은 `loadRepositories()`의 분기로 처리. 화면 캡처에는 실제 성공 목록을 넣고, 예외 상태는 코드를 읽지 않아도 재현할 수 있도록 아래 단계와 상태 문구를 설명.
 
-Live Server에서 HTML, CSS 2개, JavaScript 3개와 프로필 이미지는 HTTP 200 응답을 확인했습니다. 영상은 파일 응답을 확인했습니다. 확인 절차와 주소는 [개발환경 작업 문서](docs/02-개발환경-설정과-첫-push.md#완성본을-live-server에서-확인한-기록)에 기록했습니다.
+Live Server에서 HTML, CSS 2개, JavaScript 3개와 프로필 이미지는 HTTP 200 응답 확인.  [개발환경 작업 문서](docs/02-개발환경-설정과-첫-push.md#완성본을-live-server에서-확인한-기록)에 기록.
 
 ### 연결한 파일과 역할
 
@@ -60,10 +60,6 @@ Live Server에서 HTML, CSS 2개, JavaScript 3개와 프로필 이미지는 HTTP
 | JavaScript | [js/main.js](js/main.js)       | 메뉴, 스크롤, 애니메이션, 문의 폼 등 주요 동작    |
 | JavaScript | [js/lab.js](js/lab.js)         | 실습 요소의 동작                       |
 
-`theme.js`를 먼저 불러와 페이지가 표시된 뒤 테마가 바뀌어 보이는 현상을 줄입니다. `main.js`와 `lab.js`는 `defer`로 연결되어 HTML을 읽은 뒤 실행됩니다.
-실행 순서와 확인한 파일 목록은 [개발환경 작업 문서](docs/02-개발환경-설정과-첫-push.md#완성본을-live-server에서-확인한-기록)에 정리했습니다.
-
-평가 문항의 `styles.css`와 `app.js`는 일반적인 예시 파일명입니다. 이 프로젝트에서는 역할에 맞춰 `css/style.css`, `css/lab.css`, `js/main.js`, `js/lab.js`, `js/theme.js`로 구분했습니다. `index.html`이 이 파일들을 연결합니다.
 
 ![Live Server에서 확인한 현재 LAPIS Lab 첫 화면](images/screenshots/lapis-live-server-current.jpg)
 
@@ -83,15 +79,6 @@ Live Server에서 HTML, CSS 2개, JavaScript 3개와 프로필 이미지는 HTTP
 
 ## 어떻게 만들었나
 
-### 움직이는 연구 노트
-
-첫 화면의 지식 별자리에서는 점들이 천천히 움직이고, 가까운 점들 사이에 선이 나타났다 사라집니다. 마우스나 터치 위치 가까이에도 선이 연결됩니다. 움직임 줄이기 설정을 켜면 점이 정지한 상태로 표시됩니다. 스크롤하면 섹션과 카드가 나타나고, 연결 지도는 세 단계로 차례로 등장합니다. 키워드 띠와 상단 진행률, 현재 메뉴 표시로 탐색을 돕고 다크 모드에는 별빛 배경을 더했습니다.
-
-About의 네 관심 분야 카드에 마우스를 올리면 배경과 테두리 색이 부드럽게 바뀝니다. 라이트 모드에서는 연한 파란색, 다크 모드에서는 짙은 파란색과 금색 테두리로 반응합니다. 크롬에서 라이트 모드의 색상 변화를 확인했습니다.
-
-프로젝트 카드에서는 3×3 패턴 판별과 퀴즈, 보고서 수치 그래프, 확대 영상, 향 취향 예시를 체험할 수 있습니다. About의 캐릭터 아래 버튼은 탐구 질문을 바꿉니다. 움직임 줄이기를 설정하면 애니메이션을 정지합니다. 패턴 판별과 향 추천은 원본 서비스의 개념을 소개하는 브라우저 예시입니다.
-
-단계별 원리와 확인 방법은 [움직이는 연구 노트 실습](docs/15-동적인-연구노트-실습.md)에 정리했습니다.
 
 ### 1. 개발 환경과 첫 화면
 
@@ -103,7 +90,7 @@ VS Code에서 프로젝트 폴더와 `index.html`, CSS·JavaScript 폴더를 준
 
 ### 2. 콘텐츠와 화면 설계
 
-무엇을 보여 줄지 먼저 정리하고 `docs/content.md`에 소개 글과 프로젝트 설명을, `docs/design.md`에 화면 방향을 기록했습니다. 메뉴 이름은 **Journal**로 정리하고 Home, About, Skills, Projects, Journal, Contents, Contact 순서로 내용을 배치했습니다. 프로필 캐릭터, 학습 프로젝트 링크, 콘텐츠 채널과 브랜드 프로젝트도 정리해 반영했습니다.
+무엇을 보여 줄지 먼저 정리하고 `docs/content.md`에 소개 글과 프로젝트 설명을, `docs/design.md`에 화면 방향을 기록, Home, About, Skills, Projects, Journal, Contents, Contact 순서로 내용을 배치했습니다. 프로필 캐릭터, 학습 프로젝트 링크, 콘텐츠 채널과 브랜드 프로젝트도 정리해 반영.
 
 | 구역 | 담은 내용 |
 | --- | --- |
@@ -130,22 +117,14 @@ VS Code에서 프로젝트 폴더와 `index.html`, CSS·JavaScript 폴더를 준
 <footer class="site-footer">…</footer>
 ```
 
-`<meta name="viewport" content="width=device-width, initial-scale=1.0">`는 모바일 브라우저가 페이지 폭을 기기 폭에 맞춰 계산하게 합니다. `css/style.css`는 모바일 기본 규칙 뒤에 768px과 1024px 미디어 쿼리를 둡니다. 작은 화면을 먼저 완성하고 넓은 화면에 필요한 배치만 추가하면 모바일에서 불필요한 큰 화면 규칙을 덮어쓸 필요가 적고, 핵심 콘텐츠가 작은 화면에서 먼저 읽히는지 확인할 수 있습니다.
+| 변수 묶음 | 예시                                              | 적용 예                |
+| ----- | ----------------------------------------------- | ------------------- |
+| 색상    | `--color-bg`, `--color-text`, `--color-primary` | 본문 배경·글자, 버튼과 링크    |
+| 글꼴    | `--font-title`, `--font-body`, `--font-logo`    | 제목·본문·로고            |
+| 크기·간격 | `--header-h`, `--max-width`, `--gutter`         | 고정 헤더, 콘텐츠 폭, 좌우 여백 |
+| 모양·속도 | `--radius`, `--speed`                           | 카드 모서리와 전환 애니메이션    |
 
-모바일 기본 규칙은 페이지 진입 직후 작은 화면에 바로 맞는 배치를 제공합니다. 넓은 화면에서만 열 수와 가로 메뉴를 추가하므로 기본 규칙이 단순하고, 화면 크기별로 겹치는 재정의를 줄여 유지하기 쉽습니다. 미디어 쿼리 자체가 네트워크 전송량을 줄이지는 않으므로 성능 이점은 과장하지 않습니다.
-
-`:root`에는 배경·글자·테두리 색, 글꼴, 공통 너비·간격·속도를 CSS 변수로 둡니다. `.theme-dark`가 같은 색 변수의 다크 모드 값을 덮어씁니다. 사용처는 다음과 같습니다.
-
-| 변수 묶음 | 예시 | 적용 예 |
-| --- | --- | --- |
-| 색상 | `--color-bg`, `--color-text`, `--color-primary` | 본문 배경·글자, 버튼과 링크 |
-| 글꼴 | `--font-title`, `--font-body`, `--font-logo` | 제목·본문·로고 |
-| 크기·간격 | `--header-h`, `--max-width`, `--gutter` | 고정 헤더, 콘텐츠 폭, 좌우 여백 |
-| 모양·속도 | `--radius`, `--speed` | 카드 모서리와 전환 애니메이션 |
-
-같은 의미의 값이 여러 선택자에서 공유되므로 색이나 간격을 바꿀 때 정의 한 곳을 수정하면 화면 전체에 일관되게 반영됩니다. 테마도 변수 값을 바꾸어 구성 요소마다 별도 색상을 다시 지정하지 않습니다.
-
-레이아웃은 배치 방향에 따라 고릅니다. **Flexbox**는 한 축에서 정렬·간격·줄바꿈을 조절하기 좋아 메뉴 버튼과 폼 필드처럼 한 줄 또는 한 열로 놓이는 요소에 씁니다. **Grid**는 행과 열을 함께 정할 수 있어 카드 목록이나 소개 영역처럼 2차원 배치가 필요한 곳에 씁니다. 예를 들어 `.contact-form`은 세로 Flexbox이고 `.about-layout`과 프로젝트 카드 영역은 Grid입니다. [소개 Grid](css/style.css#L330) · [문의 폼 Flexbox](css/style.css#L469)
+. **Flexbox**는 한 축에서 정렬·간격·줄바꿈을 조절하기 좋아 메뉴 버튼과 폼 필드처럼 한 줄 또는 한 열로 놓이는 요소에 씁니다. **Grid**는 행과 열을 함께 정할 수 있어 카드 목록이나 소개 영역처럼 2차원 배치가 필요한 곳에 씁니다. 예를 들어 `.contact-form`은 세로 Flexbox이고 `.about-layout`과 프로젝트 카드 영역은 Grid입니다. [소개 Grid](css/style.css#L330) · [문의 폼 Flexbox](css/style.css#L469)
 
 <img src="images/screenshots/mobile.png" alt="모바일 너비로 작업 중 확인한 메인 화면" width="300">
 
@@ -163,10 +142,6 @@ VS Code에서 프로젝트 폴더와 `index.html`, CSS·JavaScript 폴더를 준
 | 타이핑 | 페이지 표시 → 제목 글자 수 갱신 → 문장 출력. 움직임 줄이기 설정이면 전체 문장을 바로 표시합니다. |
 | 테마 | 버튼 클릭 → `STATE.theme` 전환·저장 → `data-theme`과 `.theme-dark` 동기화 → CSS 변수 교체와 버튼 안내 갱신. |
 | 프로젝트 자세히 보기 | `<details>`의 열림 상태 변경 → 브라우저가 `<summary>` 아래 내용을 펼치거나 접습니다. |
-
-크롬의 390px 모바일 화면에서 메뉴와 테마 전환을 확인했고, 다크·라이트 모드 각각 새로고침 뒤에도 마지막 선택이 유지되는 것을 확인했습니다. 연결 지도와 타이핑은 `prefers-reduced-motion` 설정을 반영합니다.
-
-메뉴, 테마 버튼, 폼 필드, 프로젝트 필터는 `addEventListener`로 동작을 등록합니다. HTML에 `onclick`을 직접 쓰면 구조와 동작이 한 줄에 섞이고, 같은 이벤트 속성에 새 함수를 지정하면 이전 함수가 덮입니다. `addEventListener`는 마크업과 동작을 분리하고 한 요소에 여러 처리기를 등록할 수 있으며, `passive`, `once` 같은 옵션도 지정할 수 있습니다. 이 프로젝트는 스크롤 처리에 `{ passive: true }`를 사용합니다. [이벤트 등록 코드](js/main.js#L12) · [스크롤 옵션](js/main.js#L139)
 
 ### 동작 원리와 코드 근거
 
@@ -189,8 +164,6 @@ VS Code에서 프로젝트 폴더와 `index.html`, CSS·JavaScript 폴더를 준
 | `STATE.repositories` | GitHub API 응답 성공 | `renderFilters()`와 `renderRepositories()` |
 | `STATE.selectedLanguage` | 언어 필터 버튼 클릭 | `renderRepositories()` → 카드 목록과 활성 필터 |
 
-정리하면 **이벤트가 `STATE`를 바꾸고, 렌더 함수가 그 상태를 DOM에 반영**합니다. [상태 선언·테마 처리](js/main.js#L275) · [카드·필터 상태](js/main.js#L355)
-
 #### 직접 재현하는 순서
 
 1. 390px 너비로 열고 메뉴 버튼을 눌러 메뉴 표시와 버튼의 `aria-expanded`를 확인합니다. 한 메뉴 항목을 누르면 메뉴가 닫힙니다.
@@ -199,11 +172,6 @@ VS Code에서 프로젝트 폴더와 `index.html`, CSS·JavaScript 폴더를 준
 4. Contact에서 이메일에 `wrong-email`을 입력하고 필드에서 벗어나면 형식 오류 안내가 나타납니다. 이 검사는 폼 전송 없이 재현할 수 있습니다.
 5. Projects에서 API 카드와 전체/Python 필터를 확인합니다. 로딩·빈 목록·API 오류는 각각 `loadRepositories()`의 안내와 재시도 분기로 처리됩니다.
 
-### 5. 문의 폼과 실제 수신 확인
-
-방문자가 이름·이메일·메시지를 입력하면 항목을 검사하고 `fetch`와 `async/await`로 Formspree에 전송하도록 만들었습니다. 빈 항목이나 잘못된 이메일은 오류로 표시하며, 전송 중에는 버튼을 비활성화하고 성공·서버 오류·네트워크 오류에 따라 다른 안내를 보여 줍니다. 입력란을 한 번 벗어난 후에는 수정할 때도 검사합니다.
-
-테스트 과정에서 성공 안내가 표시된 문의가 Formspree의 **Spam**에 분류된 것을 발견했습니다. 정상 테스트 문의를 **Not Spam**으로 옮기고 다시 전송해 일반 접수함과 Gmail 수신을 확인했습니다. Formshield는 켜 둔 상태이며, 처음 판정된 구체적인 이유는 확인되지 않았습니다. 이후 **GitHub Pages 공개 사이트에서도** 문의를 보내 전송 성공, Formspree 일반 접수 및 Gmail 도착을 확인했습니다. 문의가 도착하지 않으면 Formspree의 스팸함도 확인합니다.
 
 ## 보너스 과제 작업 현황
 
