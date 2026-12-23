@@ -184,6 +184,42 @@ main > section {
   cursor: pointer;
   transition: border-color var(--speed);
 }
+.menu-toggle {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  overflow: hidden;
+  font-size: 0;
+}
+.menu-toggle::before,
+.menu-toggle::after {
+  position: absolute;
+  left: 12px;
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  content: "";
+  transition: top var(--speed), transform var(--speed), box-shadow var(--speed), opacity var(--speed);
+}
+.menu-toggle::before {
+  top: 14px;
+  box-shadow: 0 6px 0 currentColor, 0 12px 0 currentColor;
+}
+.menu-toggle::after {
+  top: 20px;
+  opacity: 0;
+}
+.menu-toggle[aria-expanded="true"]::before {
+  top: 20px;
+  box-shadow: none;
+  transform: rotate(45deg);
+}
+.menu-toggle[aria-expanded="true"]::after {
+  opacity: 1;
+  transform: rotate(-45deg);
+}
 
 /* 모바일 메뉴: 평소엔 숨기고, JS가 is-open을 붙이면 펼침 */
 .nav {
@@ -504,6 +540,58 @@ mark {                               /* 금빛 형광펜 밑줄 */
 .footer-copy { margin: 0; color: var(--color-text-sub); }
 .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px; font-size: 0.9rem; }
 .footer-links a { color: var(--color-text-sub); text-decoration: none; }
+
+/* 마지막 메시지: 현재를 넘어 다음의 나를 향하는 페이지 마침표 */
+.closing-note {
+  margin-top: 48px;
+  padding-top: 32px;
+  text-align: center;
+  border-top: 1px solid var(--color-border);
+}
+.closing-kicker {
+  margin-bottom: 1rem;
+  color: var(--color-accent-text);
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.closing-title {
+  margin-bottom: 2rem;
+  color: var(--color-accent-text);
+  font-size: clamp(1.7rem, 5vw, 2.6rem);
+}
+.closing-quote {
+  max-width: 760px;
+  margin: 0 auto 2rem;
+  padding: 1.5rem 0;
+  border-block: 1px solid var(--color-border);
+}
+.closing-quote p {
+  margin-bottom: 1.2rem;
+  font-family: var(--font-logo);
+  font-size: clamp(1.35rem, 3.6vw, 2rem);
+  line-height: 1.55;
+}
+.closing-quote .quote-line {
+  display: block;
+  color: var(--color-text-sub);
+  transition: opacity 0.6s ease, transform 0.6s ease, color 0.7s ease;
+}
+.closing-quote .quote-line.lab-visible { color: var(--color-accent-text); }
+.closing-quote .quote-line:nth-of-type(2) { transition-delay: 0.12s; }
+.closing-quote .quote-line:nth-of-type(3) { transition-delay: 0.24s; }
+.closing-quote .quote-line:nth-of-type(4) { transition-delay: 0.36s; }
+.closing-quote cite {
+  color: var(--color-text-sub);
+  font-size: 0.9rem;
+  font-style: normal;
+}
+.closing-quote cite span { font-style: italic; }
+.closing-message {
+  color: var(--color-text-sub);
+  font-size: clamp(1rem, 2.2vw, 1.15rem);
+  line-height: 1.9;
+}
 
 .scroll-top {
   position: fixed;                   /* 화면 오른쪽 아래에 고정 */

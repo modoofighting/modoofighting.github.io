@@ -1,6 +1,6 @@
 /* LAPIS Lab의 동적인 연구 노트 */
 const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
-const revealItems = document.querySelectorAll('.section-title, .section-sub, .card, .skill-group, .cycle-step');
+const revealItems = document.querySelectorAll('.section-title, .section-sub, .card, .skill-group, .cycle-step, .closing-quote .quote-line');
 if ('IntersectionObserver' in window && !motionPreference.matches) {
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
