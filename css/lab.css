@@ -2,8 +2,8 @@
 .reading-progress{position:absolute;bottom:0;left:0;width:100%;height:3px;pointer-events:none}
 .reading-progress span{display:block;width:0;height:100%;background:var(--color-accent)}
 .nav-list a[aria-current]{color:var(--color-accent-text);font-weight:700}
-.hero-lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,0.7fr);align-items:center;gap:2rem}
-.constellation{position:relative;aspect-ratio:1;max-width:390px;width:100%;margin:auto;border:1px solid var(--color-border);border-radius:50%;background:radial-gradient(circle,rgba(80,120,210,.16),transparent 70%)}
+.hero-lab{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:2rem}
+.constellation{position:relative;aspect-ratio:1;max-width:300px;width:100%;margin:auto;border:1px solid var(--color-border);border-radius:50%;background:radial-gradient(circle,rgba(80,120,210,.16),transparent 70%)}
 .constellation svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .constellation line{stroke:var(--color-accent);stroke-width:.5;opacity:.65}
 .constellation a,.constellation .gem{position:absolute;transform:translate(-50%,-50%);white-space:nowrap}
@@ -34,7 +34,10 @@
 .chart-row{margin:.7rem 0}.lab-small{font-size:.8rem;color:var(--color-text-sub)}
 dialog{max-width:min(90vw,700px);max-height:90vh;background:var(--color-bg);color:var(--color-text);border:1px solid var(--color-accent)}dialog::backdrop{background:rgba(0,0,0,.75)}dialog video{max-height:70vh;margin:auto}
 .about-photo{position:relative}.character-sparkle{position:absolute;color:var(--color-accent);font-size:1.6rem;animation:gem-float 4s ease-in-out infinite;top:7%;right:5%}
-@media(max-width:767px){.hero-lab{grid-template-columns:1fr}.constellation{max-width:300px}.hero-title{font-size:clamp(2.1rem,8vw,3rem)}}
+/* 모바일 퍼스트: 기본은 한 열, 화면이 넓어질 때만 키워요 */
+.hero-title{font-size:clamp(2.1rem,8vw,3rem)}
+@media(min-width:768px){.constellation{max-width:390px}.hero-title{font-size:clamp(2.25rem,9vw,4.5rem)}}
+@media(min-width:1024px){.hero-lab{grid-template-columns:minmax(0,1fr) minmax(240px,0.7fr)}.hero-title{font-size:clamp(2.25rem,5vw,4rem)}}
 @media(prefers-reduced-motion:reduce){.lab-pending{opacity:1;transform:none}.keyword-track{animation:none}.constellation .gem,.character-sparkle,.map.is-visible .map-node{animation:none}}
 
 /* 별자리 바깥의 금빛 궤도를 천천히 회전시킵니다. */

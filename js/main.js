@@ -73,6 +73,7 @@ function validateContactField(field) {
 
 if (contactForm && submitButton && formStatus && contactFields.every(Boolean)) {
   contactForm.noValidate = true;
+  const initialFormMessage = formStatus.textContent; // 처음 안내 문구를 기억해요
   contactFields.forEach((field) => {
     // ① 이벤트: 칸을 떠난 뒤부터 입력할 때마다 검사해요.
     field.addEventListener('blur', () => {
@@ -80,7 +81,13 @@ if (contactForm && submitButton && formStatus && contactFields.every(Boolean)) {
       validateContactField(field);
     });
     field.addEventListener('input', () => {
-      if (field.dataset.checked === 'true') validateContactField(field);
+      if (field.dataset.checked !== 'true') return;
+      validateContactField(field);
+      // 오류를 모두 고치면 아래 안내 문구도 처음 상태로 돌려요.
+      if (formStatus.textContent === '입력 내용을 확인해 주세요.'
+          && !contactForm.querySelector('.has-error')) {
+        formStatus.textContent = initialFormMessage;
+      }
     });
   });
 
