@@ -387,16 +387,28 @@ function renderFilters() {
   }));
 }
 
+const REPO_REQUEST_TIMEOUT_MS = 12000;
+
 async function fetchCodysseyRepositories() {
   const found = new Map();
   for (let page = 1; ; page += 1) {
-    const response = await fetch(`https://api.github.com/users/modoofighting/repos?per_page=100&page=${page}`);
-    if (!response.ok) {
-      const error = new Error(`GitHub API: ${response.status}`);
-      error.status = response.status;
-      throw error;
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), REPO_REQUEST_TIMEOUT_MS);
+    let response;
+    let batch;
+    try {
+      response = await fetch(`https://api.github.com/users/modoofighting/repos?per_page=100&page=${page}`, {
+        signal: controller.signal
+      });
+      if (!response.ok) {
+        const error = new Error(`GitHub API: ${response.status}`);
+        error.status = response.status;
+        throw error;
+      }
+      batch = await response.json();
+    } finally {
+      window.clearTimeout(timeoutId);
     }
-    const batch = await response.json();
     if (!Array.isArray(batch)) throw new Error('잘못된 저장소 응답');
     for (const repo of batch) {
       if (codysseyTasks.has(repo.name)) found.set(repo.name, repo);
@@ -419,7 +431,9 @@ async function loadRepositories() {
     renderFilters();
     renderRepositories();
   } catch (error) {
-    repoStatus.textContent = [403, 429].includes(error?.status)
+    repoStatus.textContent = error?.name === 'AbortError'
+      ? `GitHub API 응답이 ${REPO_REQUEST_TIMEOUT_MS / 1000}초 안에 도착하지 않아 요청을 중단했습니다. 잠시 후 다시 시도해 주세요.`
+      : [403, 429].includes(error?.status)
       ? `프로젝트를 불러올 수 없습니다. GitHub API 요청이 제한되었습니다 (${error.status}). 잠시 후 다시 시도해 주세요.`
       : '프로젝트를 불러올 수 없습니다. 잠시 후 다시 시도해 주세요.';
     retryButton.hidden = false;
