@@ -184,6 +184,15 @@ main > section {
   cursor: pointer;
   transition: border-color var(--speed);
 }
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 36px;
+  font-size: 1.1rem;
+  line-height: 1;
+}
 .menu-toggle {
   position: relative;
   width: 44px;
@@ -272,6 +281,18 @@ main > section {
   line-height: 1.2;
 }
 .hero-title-accent { color: var(--color-accent); }
+/* 글자의 자리를 유지하며 순서대로 나타나게 해 아래 콘텐츠가 움직이지 않아요. */
+.hero-title.is-typing .hero-word { display: inline-block; white-space: nowrap; }
+.hero-title.is-typing .hero-letter {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.18em);
+  transition: opacity 180ms ease, transform 220ms ease;
+}
+.hero-title.is-typing .hero-letter.is-visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-title.is-typing .hero-letter { opacity: 1; transform: none; }
+}
 .hero-sub { max-width: 34em; margin-bottom: 2rem; color: var(--color-text-sub); }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }  /* 버튼 2개 나란히, 좁으면 줄바꿈 */
 .hero-slogan {
@@ -538,8 +559,6 @@ mark {                               /* 금빛 형광펜 밑줄 */
   border-top: 1px solid var(--color-border);
 }
 .footer-copy { margin: 0; color: var(--color-text-sub); }
-.footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px; font-size: 0.9rem; }
-.footer-links a { color: var(--color-text-sub); text-decoration: none; }
 
 /* 마지막 메시지: 현재를 넘어 다음의 나를 향하는 페이지 마침표 */
 .closing-note {
@@ -550,6 +569,7 @@ mark {                               /* 금빛 형광펜 밑줄 */
 }
 .closing-kicker {
   margin-bottom: 1rem;
+  text-align: left;
   color: var(--color-accent-text);
   font-size: 0.78rem;
   letter-spacing: 0.18em;
@@ -636,7 +656,6 @@ mark {                               /* 금빛 형광펜 밑줄 */
 
   .contact-form .btn { width: auto; align-self: flex-start; }
   .site-footer { flex-direction: row; justify-content: space-between; text-align: left; }
-  .footer-links { justify-content: flex-end; }
 }
 
 /* ============================================================
@@ -714,8 +733,7 @@ mark {                               /* 금빛 형광펜 밑줄 */
     box-shadow: 0 12px 28px var(--color-shadow);
   }
   .card-link:hover { text-decoration-thickness: 2px; }   /* 카드 위에서는 밑줄만 굵게 */
-  .question-link:hover,
-  .footer-links a:hover { color: var(--color-point); }
+  .question-link:hover { color: var(--color-point); }
 
   .form-row input:hover,
   .form-row textarea:hover { box-shadow: 0 0 0 1px var(--color-accent); }   /* 테두리가 두 겹처럼 굵어져요 */

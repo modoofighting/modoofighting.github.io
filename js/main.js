@@ -235,41 +235,88 @@ if (typingText) {
 }
 
 
-/* 7. 첫 화면 제목 타이핑 */
+/* 7. 첫 화면 제목을 한 글자씩 반복해서 보여 주기 */
 const heroTitle = document.querySelector('.hero-title');
-if (heroTitle && !reduceMotion.matches) {
+const HERO_HOLD = 2800;    // 문장이 완성된 뒤 유지하는 시간(ms)
+const HERO_RESTART = 400;  // 다음 반복을 시작하기 전 기다리는 시간(ms)
+
+if (heroTitle) {
   const firstLine = Array.from(heroTitle.childNodes).find((node) => node.nodeType === Node.TEXT_NODE && node.textContent.trim());
   const accent = heroTitle.querySelector('.hero-title-accent');
   if (firstLine && accent) {
-    const firstLetters = Array.from(firstLine.textContent.trim());
-    const secondLetters = Array.from(accent.textContent.trim());
-    const totalLetters = firstLetters.length + secondLetters.length;
+    const firstText = firstLine.textContent.trim();
+    const secondText = accent.textContent.trim();
+    const heroLetters = [];
     let heroCount = 0;
     let heroTimer = null;
-    heroTitle.setAttribute('aria-label', firstLetters.join('') + ' ' + secondLetters.join(''));
-    firstLine.textContent = '';
-    accent.textContent = '';
+    heroTitle.setAttribute('aria-label', `${firstText} ${secondText}`);
 
-    function typeHeroTitle() {
-      // ② 상태: 보여 줄 글자 수를 하나 늘려요.
-      heroCount += 1;
-      // ③ 화면 변화: 원래 줄바꿈과 강조 색상을 유지하며 글자를 보여 줘요.
-      firstLine.textContent = firstLetters.slice(0, heroCount).join('');
-      accent.textContent = secondLetters.slice(0, Math.max(0, heroCount - firstLetters.length)).join('');
-      if (heroCount < totalLetters) heroTimer = window.setTimeout(typeHeroTitle, TYPING_DELAY);
-      else heroTimer = null;
+    // 낱말과 글자의 실제 폭을 유지해 타이핑 중에도 줄바꿈과 배치가 바뀌지 않아요.
+    function makeHeroLetters(text) {
+      const fragment = document.createDocumentFragment();
+      for (const part of text.match(/\S+|\s+/g) || []) {
+        if (/^\s+$/.test(part)) {
+          fragment.append(document.createTextNode(part));
+          continue;
+        }
+        const word = document.createElement('span');
+        word.className = 'hero-word';
+        for (const letter of Array.from(part)) {
+          const span = document.createElement('span');
+          span.className = 'hero-letter';
+          span.textContent = letter;
+          word.append(span);
+          heroLetters.push(span);
+        }
+        fragment.append(word);
+      }
+      return fragment;
     }
 
-    // ① 이벤트: 페이지를 열면 제목 타이핑을 시작해요.
-    typeHeroTitle();
-    reduceMotion.addEventListener('change', (event) => {
-      if (event.matches) {
-        if (heroTimer !== null) window.clearTimeout(heroTimer);
-        heroTimer = null;
-        firstLine.textContent = firstLetters.join('');
-        accent.textContent = secondLetters.join('');
+    firstLine.replaceWith(makeHeroLetters(firstText));
+    accent.replaceChildren(makeHeroLetters(secondText));
+
+    function showFullHeroTitle() {
+      if (heroTimer !== null) window.clearTimeout(heroTimer);
+      heroTimer = null;
+      heroTitle.classList.remove('is-typing');
+      heroLetters.forEach((letter) => letter.classList.add('is-visible'));
+    }
+
+    function typeHeroTitle() {
+      if (reduceMotion.matches) {
+        showFullHeroTitle();
+        return;
       }
-    });
+      heroLetters[heroCount].classList.add('is-visible');
+      heroCount += 1;
+      if (heroCount < heroLetters.length) {
+        heroTimer = window.setTimeout(typeHeroTitle, TYPING_DELAY);
+      } else {
+        heroTimer = window.setTimeout(startHeroCycle, HERO_HOLD);
+      }
+    }
+
+    function startHeroCycle() {
+      if (heroTimer !== null) window.clearTimeout(heroTimer);
+      if (reduceMotion.matches) {
+        showFullHeroTitle();
+        return;
+      }
+      heroCount = 0;
+      heroTitle.classList.add('is-typing');
+      heroLetters.forEach((letter) => letter.classList.remove('is-visible'));
+      heroTimer = window.setTimeout(typeHeroTitle, HERO_RESTART);
+    }
+
+    // 페이지를 열면 반복하고, 움직임 줄이기 설정에서는 전체 문장을 그대로 보여 줘요.
+    if (heroLetters.length) {
+      startHeroCycle();
+      reduceMotion.addEventListener('change', (event) => {
+        if (event.matches) showFullHeroTitle();
+        else startHeroCycle();
+      });
+    }
   }
 }
 
@@ -299,7 +346,8 @@ function applyTheme() {
   const isDark = STATE.theme === 'dark';
   themeRoot.setAttribute('data-theme', STATE.theme);
   themeRoot.classList.toggle('theme-dark', isDark);
-  themeButton.textContent = isDark ? '다크' : '라이트';
+  // 현재 모드가 아니라 클릭 후 전환될 모드를 아이콘으로 보여 줘요.
+  themeButton.textContent = isDark ? '☀️' : '🌙';
   themeButton.setAttribute('aria-label', isDark ? '라이트 모드로 바꾸기' : '다크 모드로 바꾸기');
 }
 

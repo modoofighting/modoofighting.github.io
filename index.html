@@ -41,7 +41,7 @@
 
     <div class="header-buttons">
       <!-- button: 이동이 아니라 동작(모드 바꾸기)이라 a가 아니라 button -->
-      <button type="button" class="theme-toggle" aria-label="다크 모드와 라이트 모드 바꾸기">다크</button>
+      <button type="button" class="theme-toggle" aria-label="다크 모드와 라이트 모드 바꾸기">☀️</button>
       <!-- button: 메뉴 열기 동작. aria-expanded는 열림 여부(지금은 닫힘=false) -->
       <button type="button" class="menu-toggle" aria-label="메뉴 열기" aria-expanded="false">메뉴</button>
     </div>
@@ -313,7 +313,6 @@
           <button type="button" id="video-open" class="video-open">영상 크게 보기</button>
           <p class="card-text">향수 브랜드 LAPIS의 9:16, 10초 숏폼 광고. 콘셉트부터 장면, 내레이션, 편집까지 생성형 AI로 제작</p>
           <p class="card-meta">제작 도구: ChatGPT · Google Flow · OpenAI TTS · CapCut</p>
-          <a class="card-link" href="https://github.com/art-ruby/ia-codyssey/tree/main/assignments/B1-2" target="_blank" rel="noopener">제작 과정 보기 →</a>
         </article>
         <article class="card">
           <h4 class="card-title">LAPIS 향 큐레이터</h4>
@@ -321,7 +320,6 @@
           <p class="card-meta">기술: 바닐라 JS · Vercel 서버리스(Python) · Gemini</p>
           <details class="lab-demo"><summary>향 취향 체험</summary><label for="scent-choice">지금 원하는 분위기</label><select id="scent-choice"><option value="calm">차분함</option><option value="fresh">상쾌함</option><option value="warm">포근함</option></select><button type="button" id="scent-check">추천 보기</button><p id="scent-result" role="status"></p><p class="lab-small">간단한 예시 추천입니다. 실제 AI 서비스는 아래 링크에서 이용할 수 있습니다.</p></details>
           <a class="card-link" href="https://lapis-curator.vercel.app/" target="_blank" rel="noopener">서비스 열기 →</a>
-          <a class="card-link" href="https://github.com/art-ruby/ia-codyssey/tree/main/assignments/A1-3" target="_blank" rel="noopener">GitHub에서 보기 →</a>
         </article>
       </div>
       </section>
@@ -482,23 +480,10 @@
 
   </main>
 
-  <!-- footer: 페이지 맨 아래 영역(저작권, 링크)을 뜻하는 태그. main 밖에 둬요 -->
+  <!-- footer: 페이지 맨 아래 저작권 영역. main 밖에 둬요 -->
   <footer class="site-footer">
     <!-- small: 저작권처럼 "작은 글씨 안내문"에 쓰는 태그 -->
     <p class="footer-copy"><small>&copy; 2026 Lapis</small></p>
-
-    <!-- nav: 이동 링크 묶음이라 nav. 메뉴가 둘이라 aria-label로 구분해요 -->
-    <nav aria-label="소셜 링크">
-      <ul class="footer-links">
-        <li><a href="https://github.com/modoofighting" target="_blank" rel="noopener">GitHub · modoofighting</a></li>
-        <li><a href="https://github.com/art-ruby" target="_blank" rel="noopener">GitHub · art-ruby</a></li>
-        <li><a href="https://www.youtube.com/@GiantsGaze" target="_blank" rel="noopener">YouTube · Giants Gaze</a></li>
-        <li><a href="https://www.youtube.com/@The_Forbidden_K" target="_blank" rel="noopener">YouTube · The Forbidden K</a></li>
-        <li><a href="https://www.youtube.com/@WendyReality" target="_blank" rel="noopener">YouTube · Wendy Reality</a></li>
-        <li><a href="https://blog.naver.com/word01" target="_blank" rel="noopener">Blog · 거인의 시선</a></li>
-        <li><a href="https://blog.naver.com/artisticjourney" target="_blank" rel="noopener">Blog · 창원 라이프 매거진</a></li>
-      </ul>
-    </nav>
   </footer>
 
   <!-- button: 이동이 아니라 동작(맨 위로)이라 button. 글자 대신 화살표만 보일 거라 aria-label로 이름을 붙여요 -->
