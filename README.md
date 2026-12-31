@@ -494,10 +494,6 @@ HTML은 내용과 구조, CSS는 모양, JavaScript는 동작을 맡습니다. �
 
 좁은 화면은 한 열이 기본이라 가장 단순합니다. 기본 규칙을 모바일로 쓰고 [768px](css/style.css#L622)과 [1024px](css/style.css#L645)에서 열과 메뉴를 **더해 가면**, 큰 화면용 배치를 작은 화면에서 다시 덮어쓰는 규칙이 줄어듭니다. 좁은 화면에 꼭 필요한 내용이 무엇인지 먼저 정하게 되는 장점도 있습니다. 단, 모바일 퍼스트라고 내려받는 CSS 양이 줄지는 않습니다.
 
-## 콘텐츠와 링크
 
-- GitHub: [modoofighting](https://github.com/modoofighting) · [art-ruby](https://github.com/art-ruby)
-- YouTube: [Giants Gaze](https://www.youtube.com/@GiantsGaze) · [The Forbidden K](https://www.youtube.com/@The_Forbidden_K) · [Wendy Reality](https://www.youtube.com/@WendyReality)
-- Blog: [거인의 시선](https://blog.naver.com/word01) · [창원 라이프 매거진](https://blog.naver.com/artisticjourney)
 
 © 2026 Lapis
